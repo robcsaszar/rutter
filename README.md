@@ -41,11 +41,11 @@ Ask for a plan in your own words — you do not need to name the skill:
 
 > I want to add per-device session revocation but I don't know the right shape. Chart it.
 
-meridian takes bearings, and if the way is fogbound it runs a divergence pass where weak ideas die in the open. It then sweeps the work breadth-first and puts the open decisions to you in rounds, each with a recommendation and that recommendation's main weakness. Answered decisions land in a decision log; killed paths stay on the chart with their kill reasons.
+meridian takes bearings, and if the way is fogbound it runs a divergence pass where weak ideas die in the open. It then sweeps the work breadth-first and puts the open decisions to you in rounds, each with a recommendation and that recommendation's main weakness. Answered decisions land in a decision log; killed paths stay on the chart with their kill reasons. A decision that only a migration, a contract change or a rewrite could undo is marked one-way, and its recommendation has to survive an independent attempt to disprove it before you are asked. A choice that changes neither what gets built nor what you see is not put to you at all: it is logged as an internal choice with its reason, and listed for you before the route is charted.
 
 By default the map is a file at `plans/<slug>.md`. A tracker is used only when you configure or name one — never inferred from the fact that your repo has issues. To persist the choice, add a `## Planning` section to `AGENTS.md` or `CONTEXT.md`.
 
-When the frontier is empty, meridian confirms the seams with you, slices the work into tracer bullets, and names the first move. Then hand it to transit or convoy.
+When the frontier is empty, meridian shows you what closed and every internal choice it made, and waits for your accept. Then it confirms the seams with you, slices the work into tracer bullets, and names the first move. Each route item lists the file locations the map's findings established, with the commit they were read at, so a later session can tell which ones may have moved. Then hand it to transit or convoy.
 
 ## Vocabulary
 
@@ -85,6 +85,7 @@ Nothing here hardcodes a package manager. Each skill resolves your repo's comman
 ## Known limits
 
 - **convoy assumes a GitHub-issues workspace** for its full phase set.
+- **The map shape check needs `node`.** It is one dependency-free script. On a machine without it the skills say the check did not run; they do not report the map as clean.
 - **Distribution through claude.ai organization settings is unsupported**, because that channel forbids the `bin/` directory the guard ships in.
 - **`rutter:drill` and `rutter:refuter` can fetch web pages and run shell commands.** That combination is a prompt-injection path; it is a deliberate trade, and [`SECURITY.md`](SECURITY.md) explains how to remove it. That file also states exactly what each agent can reach.
 

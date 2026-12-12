@@ -2,6 +2,72 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows [SemVer](https://semver.org/).
 
+## [1.1.0] - 2026-12-12
+
+Ports what the origin project learned in the eleven weeks since 1.0.0. Each
+change is translated into this package's conventions rather than copied.
+
+### Added
+
+- **`rutter:refuter`** — tries to disprove one claim or recommendation from
+  primary source and returns SURVIVED, REJECTED or DOWNGRADED. meridian spawns it
+  before a one-way recommendation is put to you.
+- **`rutter:verifier`** — checks that a cited path and line still hold what a
+  claim says they hold. meridian uses it on a route item's Known locations,
+  transit on gate 7, convoy before it takes a recommendation on your behalf.
+- **Internal choices.** A choice that changes neither what gets built nor what
+  you see is no longer a ticket. The session decides it, logs it `Via I` with its
+  reason and what would make it wrong, and lists it at the route gate, where you
+  may reopen it.
+- **One-way decisions.** A decision only a migration, a contract change or a
+  rewrite could undo is marked, refuted before it is asked, and never taken on a
+  recommendation alone by an unattended run.
+- **The route gate.** Before meridian slices a route it restates the Destination
+  and the closed decisions and waits for an accept.
+- **Known locations** on every route item: `path:line @sha`, each naming the
+  finding it came from, or `None established.`
+- `skills/meridian/scripts/validate-map.mjs` — a shape check for a map body or a
+  route item body. Needs only `node`; without it the skills say the check did not
+  run.
+- A fifth divergence move, **Verb hunt**, for work named as an artifact.
+- `skills/transit/references/human-walk.md` — how transit walks a person through
+  work only they can do, with secrets kept out of the conversation.
+- `skills/transit/assets/afk-settings.json`, passed by the workflow template: a
+  tool call that would wait on a permission prompt is denied instead.
+- convoy records a **baseline** of failing tests as well as lint warnings, each
+  suite run on its own, and reports **Gates** — ran, not run, or absent — and a
+  spawn ledger at close-out.
+- convoy declares a **Stop hook** that refuses a turn ending on a summary while
+  an unblocked route item is open.
+
+### Changed
+
+- Research is done by a researcher and only when the ticket blocks something or
+  feeds a route item; `rutter:scout` returns locations and nothing else.
+- transit's gate 7 has a method: a fact cited `@sha` stands when nothing it cites
+  changed since; the rest go to the verifier.
+- Acceptance is checked against a command the orchestrator ran, never an agent's
+  own MET line. A route item's pull request carries a Gates section.
+- An unattended transit works through an ordinary obstacle, and comments once —
+  rather than claiming — when a ticket needs something the runner lacks.
+- convoy's gate reverts an item whose builder edited an old assertion without
+  naming it, saves a reverted attempt as a patch, and treats a second failure as
+  a mis-sliced item.
+- Agent reports are bounded in lines rather than tokens. The builder, reviewer
+  and refuter are told why a path appended to a test command that chains several
+  suites runs all of them, and that a run collecting zero tests checked nothing.
+- The spawn guard admits `rutter:verifier`. `rutter:refuter` is outside convoy's
+  roster by design.
+- `SECURITY.md` covers both new agents. `rutter:refuter` holds a shell and
+  WebFetch, the same pair as `rutter:drill`, and the known risk names both.
+
+### Fixed
+
+- The GitHub frontier query read every map's tickets, because it searched the
+  repository by label. It now reads the map's own sub-issues.
+- A pull request closing several route items linked only the first. Each item now
+  gets its own `Closes #n` line.
+
 ## [1.0.0] - 2026-09-23
 
 The package becomes **rutter**: a plan-to-done pipeline in one plugin, rather
@@ -121,6 +187,7 @@ permanent redirect keeps existing clone URLs and release links working.
 
 - Initial release: meridian skill.
 
+[1.1.0]: https://github.com/robcsaszar/rutter/releases/tag/v1.1.0
 [1.0.0]: https://github.com/robcsaszar/rutter/releases/tag/v1.0.0
 [0.3.0]: https://github.com/robcsaszar/rutter/releases/tag/v0.3.0
 [0.2.1]: https://github.com/robcsaszar/rutter/releases/tag/v0.2.1
