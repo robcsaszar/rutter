@@ -1,51 +1,59 @@
 {
   "note": "Origin fingerprints taken when each file was vendored. Direction of travel is origin -> plugin: the origin project is where these are battle-tested, and changes there are ported here. This manifest does NOT assert the two files are identical - the vendored copies are deliberately namespaced and decoupled. It answers one question: has the origin moved since we vendored?",
   "origin_default": "X:/Dev/orakl/.claude",
-  "vendored_at": "2026-09-23",
+  "vendored_at": "2026-12-12",
   "files": {
     "agents/auditor.md": {
       "origin": "agents/auditor.md",
-      "origin_sha256": "e340f7842ddbe3b50d7caaee6d9a9ea06678bfefe260a3219baadc89b7b8f577"
+      "origin_sha256": "4d30b478948cc33c8a65875648f4e40cac25b88d2abb1cdcfd4bb932db3e9386"
     },
     "agents/builder.md": {
       "origin": "agents/builder.md",
-      "origin_sha256": "00bac1b2db7aa701583f6c5ff89ea4d64512c3173ed229ab36093e130a333573"
+      "origin_sha256": "daac3ff0bab609413db48286b506c4f533c200e3a174201a1f8415a3dc6813c9"
     },
     "agents/drill.md": {
       "origin": "agents/drill.md",
-      "origin_sha256": "eee9c335b72439b7e3bb474a093c0c3f34f64e81e50bf203dc1f0d89ac7037ba"
+      "origin_sha256": "c201adb31492a884d8d1dbba171d51c8beb69f047476790669557759f576b888"
+    },
+    "agents/refuter.md": {
+      "origin": "agents/refuter.md",
+      "origin_sha256": "65225c400799176b286c140d0f5cbef8384840cd78e0bd8ea7f53110d384dabf"
     },
     "agents/reviewer.md": {
       "origin": "agents/reviewer.md",
-      "origin_sha256": "688230224229e4d00218b98c7422137853a9670af76b607df7383c182b9075ab"
+      "origin_sha256": "9ff323300ee4232094841b015bf31841366749887358a1ee091471c2f6eaf783"
     },
     "agents/scout.md": {
       "origin": "agents/scout.md",
-      "origin_sha256": "40a4ce27f3780a737a5776f8f623af9aea4b2be69117d10fb87c7d0311746fcf"
+      "origin_sha256": "c48c98294151056ab43f19ceaa169aedb887f0423490f619f449ea01b5e0382b"
     },
     "agents/sweeper.md": {
       "origin": "agents/sweeper.md",
-      "origin_sha256": "f4ab99c9a7acf13a1e0e703e35f45f70692a7183ec31ee39234c4d49edc14094"
+      "origin_sha256": "bfbee0727d06ae3ecd5926d4de2daf7dc665bfc806f3f91723ae3b7bcf146e06"
+    },
+    "agents/verifier.md": {
+      "origin": "agents/verifier.md",
+      "origin_sha256": "66be25d9a7be4642d7c21280aeb0ab1dccacb4dba046351da3609b1483fe66da"
     },
     "bin/guard-agent.sh": {
       "origin": "skills/convoy/scripts/guard-agent.sh",
-      "origin_sha256": "5f1d1860c22553c4c42d0cf6aec4b705bad6bbe2d075240fb0a36d127d4ce93d"
+      "origin_sha256": "5e370c751e69456eeb18b08e11850a6f13da9a601e6cebff1d0de8a60334f213"
     },
     "skills/convoy/SKILL.md": {
       "origin": "skills/convoy/SKILL.md",
-      "origin_sha256": "39849e70f54492a09cde5f09df11ebd2012bad5d02947c638d0076e18e51067a"
+      "origin_sha256": "a35b2eadc3068e691cbf3f0599802f4923ffca885599dfbcd3e86ae701055293"
     },
     "skills/convoy/references/briefs.md": {
       "origin": "skills/convoy/references/briefs.md",
-      "origin_sha256": "8263aa50bde7b74fa4811503aa880b5cee0f62dd679a7e5fa030089f460f189c"
+      "origin_sha256": "3b23750203a8b61e342da9de1b07179f2a0d21ae1ab3e21675fab69a50bbb839"
     },
     "skills/convoy/references/closeout.md": {
       "origin": "skills/convoy/references/closeout.md",
-      "origin_sha256": "4eb8b472f98573502b5f9ced67450e1e9fef8dd935e173b4b51d8ab0a672fcb7"
+      "origin_sha256": "0ab9afc3750babcb6abfab77168b6c18532215c56df390fe42551a4e24af9bec"
     },
     "skills/convoy/references/gate.md": {
       "origin": "skills/convoy/references/gate.md",
-      "origin_sha256": "21930f425e3ffaee5f60b3ed1fcdaa81d46134f3452f81501f6f8edc7fa7c42d"
+      "origin_sha256": "1ce97e1694e94079c38c19ad7c07163dbafb42f7369705fc5c7979e0af0e7f54"
     },
     "skills/convoy/references/ownership.md": {
       "origin": "skills/convoy/references/ownership.md",
@@ -53,19 +61,55 @@
     },
     "skills/meridian/SKILL.md": {
       "origin": "skills/meridian/SKILL.md",
-      "origin_sha256": "1183ed61dccb98d3a83ef85df3754ffed41f233630faacab9bd7b9bb8227ab9c"
+      "origin_sha256": "539c2b1e2d234e3320750c1d2627c8e9ca21d4fae4a5e0c994c4a240226c6045"
+    },
+    "skills/meridian/assets/PLAN.template.md": {
+      "origin": "skills/meridian/assets/PLAN.template.md",
+      "origin_sha256": "b177bdf7845586b6bb5bddbcbdef6b403ac8175438c4f6a6e6ec2a0617a91d14"
+    },
+    "skills/meridian/references/divergence.md": {
+      "origin": "skills/meridian/references/divergence.md",
+      "origin_sha256": "bce0d7264c7991320a535a67a93ec202ec0d45b0a62d459758189b60516be80d"
+    },
+    "skills/meridian/references/route.md": {
+      "origin": "skills/meridian/references/route.md",
+      "origin_sha256": "8a3f327d5bc04fb32f70db1c784c2c0745e0c3d18bf373bc82f25d79b1a43652"
+    },
+    "skills/meridian/references/trackers/github-issues.md": {
+      "origin": "skills/meridian/references/trackers/github-issues.md",
+      "origin_sha256": "f0482f580f3448e77bd49d3cdf574ad789ab8fcebda248635effb30e0eec74fb"
+    },
+    "skills/meridian/references/trackers/jira.md": {
+      "origin": "skills/meridian/references/trackers/jira.md",
+      "origin_sha256": "32e0e6151420d178d14c2e4c6bf967d3cef4f2f47b479eb2a55b3ab12add6226"
+    },
+    "skills/meridian/references/trackers/local-markdown.md": {
+      "origin": "skills/meridian/references/trackers/local-markdown.md",
+      "origin_sha256": "d375f560531cc8d66d48ad0d96468fd2c3fbc831a3a996c9b34fed8e3b03d9a9"
+    },
+    "skills/meridian/scripts/validate-map.mjs": {
+      "origin": "skills/meridian/scripts/validate-map.mjs",
+      "origin_sha256": "d8ca79c2d59abcf30aea07a1c95e1e3333c1ebf03240f2ea2f5be2551eacf53d"
     },
     "skills/transit/SKILL.md": {
       "origin": "skills/transit/SKILL.md",
-      "origin_sha256": "19a31730603928e387e73e8ec6727959957b894c55fcd3496164994d503d90e4"
+      "origin_sha256": "e7905b326256a58b3d71a065c4f1c6f9dc347ea3751d538bda36705f655f5533"
+    },
+    "skills/transit/assets/afk-settings.json": {
+      "origin": "skills/transit/assets/afk-settings.json",
+      "origin_sha256": "964c7663385ebd84bd75d8a2393d6e549eab8b92462953fd1894e0e08fba9b76"
     },
     "skills/transit/assets/transit-run.yml": {
       "origin": "skills/transit/assets/transit-run.yml",
-      "origin_sha256": "1cfbe0d86470a681f420e29da193d40909c7a92abaffdecf5ba6b7e4db291f64"
+      "origin_sha256": "718d04364432dad11d2a9f7a84966b184a137f07a900f97b262e04e049dd8f6d"
     },
     "skills/transit/references/dispatch.md": {
       "origin": "skills/transit/references/dispatch.md",
-      "origin_sha256": "4db481836a080eb2a5476b50c9f172061134ced49ba20e53cb8a25dd1e645390"
+      "origin_sha256": "079347cf83b46bcb01deee9aa934d5ed8ffecd5bedf76f4b9629cde45cc7d8d7"
+    },
+    "skills/transit/references/human-walk.md": {
+      "origin": "skills/transit/references/human-walk.md",
+      "origin_sha256": "198087d8866c7dc1f202d96c4b4eaa386f4858201dd8e9a5a4601e137fe350dc"
     }
   }
 }
