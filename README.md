@@ -68,7 +68,7 @@ The plugin ships the agents the three skills spawn, each with a pinned model, ef
 | Agent | Does | Spawned by |
 |---|---|---|
 | `rutter:scout` | Finds where something is; returns paths and lines, never an answer | all three |
-| `rutter:verifier` | Checks that a cited path and line still hold what a claim says they hold | all three |
+| `rutter:verifier` | Checks that a cited path and line still hold what a claim says they hold; quoted text is matched by a local script, described lines are read | all three |
 | `rutter:builder` | Implements one briefed route item, test-first. The only agent that edits code | transit, convoy |
 | `rutter:reviewer` | Tries to break committed work | transit, convoy |
 | `rutter:refuter` | Tries to disprove one claim or recommendation before it is put to you | meridian |
@@ -86,7 +86,8 @@ Nothing here hardcodes a package manager. Each skill resolves your repo's comman
 
 - **convoy assumes a GitHub-issues workspace** for its full phase set.
 - **The map shape check needs `node`.** It is one dependency-free script. On a machine without it the skills say the check did not run; they do not report the map as clean.
-- **Distribution through claude.ai organization settings is unsupported**, because that channel forbids the `bin/` directory the guard ships in.
+- **The verifier's claim check uses `node` when it is there.** `bin/verify-claims.mjs` is one dependency-free script (Node 18+) that matches quoted text exactly; it makes no network call and writes nothing. Without `node`, `rutter:verifier` checks every claim by reading and its report says `SCRIPT: not run`.
+- **Distribution through claude.ai organization settings is unsupported**, because that channel forbids the `bin/` directory the guard and the claim check ship in.
 - **`rutter:drill` and `rutter:refuter` can fetch web pages and run shell commands.** That combination is a prompt-injection path; it is a deliberate trade, and [`SECURITY.md`](SECURITY.md) explains how to remove it. That file also states exactly what each agent can reach.
 
 ## License

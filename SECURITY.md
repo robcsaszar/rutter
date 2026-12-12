@@ -25,8 +25,14 @@ an agent's prose is guidance to the model, not an enforced control.
 | `rutter:drill` | yes | no | **yes** | **yes** |
 | `rutter:refuter` | yes | no | **yes** | **yes** |
 
-`rutter:verifier` holds a shell only to read a file at a commit (`git show`); its
-prose says so, and as with every row here the prose is not the control — the
+`rutter:verifier` holds a shell for two things: to run `bin/verify-claims.mjs`
+once over its claims, and to read a file at a commit (`git show`). The script
+matches quoted text exactly against the files the claims cite. It uses Node's
+built-in modules only, makes no network call, reads no key or environment
+variable, and writes no file; with `--at-commit` it runs `git rev-parse` and
+`git show`, and starts no other process. A claim that only describes a line is
+read by the agent itself, and so is every claim when `node` is missing. The
+agent's prose limits the shell to those two uses, and as with every row here the prose is not the control — the
 `tools:` line is. The skills that spawn a read-only agent compare
 `git status --porcelain -uall` before and after it and discard the output of one
 that wrote.
