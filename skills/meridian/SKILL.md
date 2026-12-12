@@ -124,6 +124,7 @@ Completion criterion: every log entry is reflected in a route item or explicitly
 - Terms are sharpened as they land: a term that conflicts with `CONTEXT.md`'s glossary is called out and settled; a fuzzy or overloaded one gets a canonical name; a resolved term is written to `CONTEXT.md` immediately, glossary only, never implementation detail.
 - A quality bar is a specific hard number — 200 ms, zero crashes — written as reachable; "as fast as practical" cannot fail, so nothing was decided. Ask for the number the user would call unreasonable and treat it as solvable until a run shows otherwise.
 - Offer an ADR only when the decision is hard to reverse, surprising without context, and a real trade-off — all three.
+- **Read-only agents are checked, not trusted.** `git status --porcelain -uall` immediately before every `rutter:scout`, `rutter:refuter`, or `rutter:verifier` spawn, and again the moment it returns, before its output is used; agents launched in one message share the before snapshot. A changed path this session did not write means an agent wrote: discard that launch's output, name the path to the user, spawn again.
 
 ## NEVER
 
