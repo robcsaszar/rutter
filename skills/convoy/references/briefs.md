@@ -1,6 +1,6 @@
 # Briefs
 
-One template per roster agent. The agent's body (`${CLAUDE_PLUGIN_ROOT}/agents/<name>.md`) carries the standing rules — read-only or not, no commit, no stash, no full suite, the report shape, when to stop. A brief carries only what changes per spawn: the item, the verified facts, the files, the seam, the off-limits list. Each brief is self-contained because the agent sees none of the conversation; it is written to `.claude/log/<map>/briefs/NN-<agent>-<item>.md` and made read-only before the spawn, and the Agent prompt is `Read and execute <path>`.
+One template per roster agent. The agent's body (`${CLAUDE_PLUGIN_ROOT}/agents/<name>.md`) carries the standing rules — read-only or not, no commit, no stash, no full suite, the report shape, when to stop. A brief carries only what changes per spawn: the item, the verified facts, the files, the seam, the off-limits list. Each brief is self-contained because the agent sees none of the conversation; it is written to `.rutter/log/<map>/briefs/NN-<agent>-<item>.md` and made read-only before the spawn, and the Agent prompt is `Read and execute <path>`.
 
 ## Contents
 

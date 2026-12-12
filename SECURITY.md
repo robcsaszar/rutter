@@ -90,6 +90,12 @@ convoy is designed to work a whole route with nobody watching. Before doing that
 on a repository that matters, know that `rutter:builder` edits files and runs
 your repo's commands, and that nothing here pushes unless you ask.
 
+convoy and transit keep a run log — each agent's brief and report — in
+`.rutter/` at the repository root, and write `.rutter/.gitignore` holding `*`
+so git ignores the folder. They write nothing under `.claude/`, which Claude
+Code refuses to write without a person to approve it, and never edit your
+`.gitignore` or anything under `.git/`.
+
 transit's workflow template passes `afk-settings.json`, which sets
 `permissions.denyInsteadOfPrompting`: a tool call that would have waited on a
 permission prompt is denied instead, so a run with nobody watching fails closed
