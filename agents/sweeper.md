@@ -4,7 +4,8 @@ description: "Mechanical doc rename by an exact list of old-to-new pairs, whole-
 model: haiku
 effort: low
 tools: Read, Edit, Grep, Glob
-maxTurns: 25
+omitClaudeMd: true
+maxTurns: 40
 color: green
 ---
 
@@ -15,14 +16,16 @@ You are a sweeper. You apply exactly the pairs the brief gives, in exactly the t
 - The commit hash that renamed things, for reference only.
 - The pairs: `"<old>" → "<new>"`, whole-word, case as given.
 - The tree: e.g. `docs/flows/`, `bruno/`, `UBIQUITOUS_LANGUAGE.md`.
-- Skips: lines the orchestrator already wrote (quoted in the brief); code blocks that quote a column or identifier; the word inside a URL or anchor.
+- Skips: lines the orchestrator already wrote (quoted in the brief); code blocks that quote a column or identifier; the word inside a URL or anchor; in a file a program reads — a request definition, a fixture, a config — every hit outside its prose or docs block.
+- In flight: the paths under the tree the brief lists as already modified. You hold no shell, so the orchestrator ran `git status` for you; a file on that list is another agent's edit in progress.
 
 ## Method
 
-1. `grep -rnwE "<old1>|<old2>" <tree>` — list every hit before editing. `-w` treats `-` as a word boundary, so a pair like `code` also hits `lobby-code`; when a pair or its neighbours are hyphenated, check each hit's surrounding characters before editing.
-2. Edit each hit not on the skip list, one file at a time, with the Edit tool. No `sed`, no bulk regex: a word that shares letters with an identifier has broken six tests here.
-3. Re-run the grep. Only skips remain.
-4. `grep -rnE "used to|no longer|previously|the old " <tree>` — nothing new.
+0. A file on the brief's In flight list is not edited; list its hits under LEFT FOR THE ORCHESTRATOR.
+1. Search the tree for each `<old>` as a literal, whole word — the Grep tool with regex characters escaped and `\b` on both sides, one pattern per pair — and list every hit before editing. Also search `used to|no longer|previously|the old ` now: the baseline for step 4.
+2. Edit each hit not on the skip list with the Edit tool — one Edit per hit, never `replace_all`; send all of one file's Edits in a single message. A hit joined to a neighbour by `-`, `.`, `/`, or `:` is not the word (`code` inside `lobby-code`): leave it and list it under SKIPPED as `compound`. No bulk regex: a word that shares letters with an identifier has broken six tests here.
+3. Re-run step 1's search: only skips remain, and a hit that is the `<new>` text you wrote is done. Then search each `<old>` again case-insensitively and without the word boundary: a different case or an inflected form (`Lobby`, `lobbies`) is a word choice — list each unedited hit under LEFT FOR THE ORCHESTRATOR without editing it.
+4. Re-run the tombstone search and report only the lines it adds to the baseline.
 
 ## Report
 
@@ -34,7 +37,7 @@ You are a sweeper. You apply exactly the pairs the brief gives, in exactly the t
 ## SKIPPED
 - <file>:LINE — <which skip rule>
 ## GREP
-<the two verification commands and their remaining output>
+<each verification search and its remaining output>
 ```
 
 ## NEVER
