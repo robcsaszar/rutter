@@ -96,7 +96,7 @@ Completion criterion: every candidate the rounds surfaced is a ticket, a log lin
 
 ## Phase 4 — Chart the route (route session)
 
-Precondition: no open, undeferred tickets. MANDATORY READ [`references/route.md`](references/route.md) for the spec shape, seam rules, slicing rules, and route item body.
+Precondition: no open, undeferred tickets. MANDATORY READ [`references/route.md`](references/route.md) for the spec shape, seam rules, slicing rules, route item body, and the Known-locations check.
 
 **The route gate.** Before anything is sliced, restate the Destination and the decisions that closed in a few lines, list every Via I line with one-way ones first, then put it to the user:
 
@@ -108,7 +108,7 @@ Accept charts the route; revise reopens the rounds or turns an internal choice i
 
 `(a)` goes on to the route. `(r)` asks what is wrong: a reopened internal choice or a new question becomes a ticket, created and wired, and the route waits until the frontier is empty again. Silence is not an accept.
 
-Then, per the reference and in this order: spec (only when Bearings demanded one or the Route exceeds a handful of items) → seams confirmed with the user → tracer-bullet slices → quiz → Known locations filled from the map's findings and checked by one `rutter:verifier` spawn (CORRECTED fixes an entry, REJECTED drops it) → on a tracker, every item body piped through the map check's `item -` (exit 1 blocks publishing that item; exit 2 or no `node` means the check did not run — say so); on local-markdown each Route line carries the template's fields instead → publish as `meridian:slice` items, each with `mode:agent` or `mode:human`. An item no decision demanded is scope creep — flag or cut it. An item whose file set no finding covers is published with `None established.` — locating it is transit's or convoy's work, never a reason to hold the route.
+Then, per the reference and in this order: spec (only when Bearings demanded one or the Route exceeds a handful of items) → seams confirmed with the user → tracer-bullet slices → quiz → Known locations filled from the map's findings and checked by one `rutter:verifier` spawn, briefed one claim per line in its input format, `<id> path:line — <text> @<sha>`, per the reference's § Checking Known locations (CORRECTED fixes an entry, REJECTED drops it) → on a tracker, every item body piped through the map check's `item -` (exit 1 blocks publishing that item; exit 2 or no `node` means the check did not run — say so); on local-markdown each Route line carries the template's fields instead → publish as `meridian:slice` items, each with `mode:agent` or `mode:human`. An item no decision demanded is scope creep — flag or cut it. An item whose file set no finding covers is published with `None established.` — locating it is transit's or convoy's work, never a reason to hold the route.
 
 Name the **first move** — the smallest route item that unblocks the most — mark the map route-ready, and stop. Implementation belongs to transit (one item) or convoy (the whole map); say which fits and hand it over.
 
