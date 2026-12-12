@@ -20,7 +20,7 @@
 
 | # | Decision | Resolution | Via |
 |---|----------|------------|-----|
-| 1 | [ticket name — linked on a tracker] | [one-line gist; detail lives on the ticket] | [J / R / E / T] |
+| 1 | [ticket name — linked on a tracker; an internal choice has no ticket] | [one-line gist; detail lives on the ticket; `one-way` when only a migration, contract change, or rewrite undoes it] | [J / R / E / T / I] |
 
 ## Frontier
 
@@ -40,7 +40,7 @@
 
 ## Route
 
-1. [ ] [Route item — a tracer bullet through every layer it touches] `[agent | human]` — delivers: [end-to-end behaviour] — acceptance: [checkable condition] — seams: [where tests sit] — blocked by: [— or #n] — from decision #[n]
+1. [ ] [Route item — a tracer bullet through every layer it touches] `[agent | human]` — delivers: [end-to-end behaviour] — acceptance: [checkable condition] — seams: [where tests sit] — locations: [path:line @sha — from: source, … or None established.] — blocked by: [— or #n] — from decision #[n]
 2. [ ] [Spike] `[human]` — resolves frontier #[n]; outcome decides: [what] — on completion, record the resolution in the Decision log
 
 **First move:** [the smallest route item that unblocks the most]

@@ -13,7 +13,7 @@ Each ticket carries exactly one.
 | Label | Type | What unblocks it | Mode |
 |---|---|---|---|
 | `meridian:map` | Map | The parent item an effort's tickets hang from | — |
-| `meridian:decision` | Judgment | Only the user can answer | HITL |
+| `meridian:decision` | Judgment | Only the user can answer — the answer changes what gets built or what a user sees | HITL |
 | `meridian:scout` | Research | Evidence from the codebase or the world | AFK |
 | `meridian:prototype` | Experiment | Talking cannot settle it; a throwaway prototype the user reacts to can | HITL |
 | `meridian:task` | Task | Nothing to decide — work that must happen first (access, sample data, a signup) | declared |
@@ -40,6 +40,8 @@ recommendation or drilling it, never by waiting for a person.
 
 - **Tiebreaker.** If the outcome *resolves* a decision it is an experiment; if it
   only *enables* one it is a task.
+- **Internal choices are not tickets.** A choice whose answer changes neither what gets built nor what a user sees is decided by the session that meets it and recorded as one Decision log line, Via I — the choice, the reason, and what would make it wrong. The user may reopen any as a `meridian:decision`.
+- **One-way.** A decision only a migration on live data, a public contract change, or a rewrite could undo says `one-way` on its ticket and its Decision log line. An unattended run never takes a one-way recommendation on its own word.
 - Route items carry `meridian:slice` so they never pollute the frontier query.
 - If a `meridian:` or `mode:` label already exists with a different meaning in the
   tracker, ask before reusing it.

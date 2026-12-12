@@ -45,7 +45,7 @@ For each candidate, inspect its inward **Blocking link** issues; keep the ticket
 
 ## Resolve and close
 
-Post the answer as a comment, transition the issue to its Done status, then add one line to the map's Decision log: the ticket name (linked) plus a one-line gist. A deferred experiment stays open with a comment `Deferred → <route item name> (<key>)`. A ticket ruled out of scope is closed with a resolution of "Won't Do" (or the instance's equivalent) and gets one line in the map's Ruled out.
+Post the answer as a comment, transition the issue to its Done status, then add one line to the map's Decision log: the ticket name (linked) plus a one-line gist. A deferred experiment stays open with a comment `Deferred → <route item name> (<key>)`. A ticket ruled out of scope is closed with a resolution of "Won't Do" (or the instance's equivalent) and gets one line in the map's Ruled out. An internal choice (Via I) has no ticket: it is the Decision log line alone.
 
 ## Graduate fog
 

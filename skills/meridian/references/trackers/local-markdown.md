@@ -30,7 +30,7 @@ Frontier rows whose Blocked by is `—` (or names only numbers no longer in the 
 
 ## Resolve and close
 
-Move the row from Frontier to the Decision log with its one-line resolution and Via type. The detail behind a resolution that exceeds a line goes in a `plans/<slug>/` document linked from the log row — the map stays an index. A deferred experiment stays in Frontier with Blocked by reading `deferred → route #n`. A ticket ruled out of scope is removed from Frontier and gets one line in Ruled out.
+Move the row from Frontier to the Decision log with its one-line resolution and Via type. The detail behind a resolution that exceeds a line goes in a `plans/<slug>/` document linked from the log row — the map stays an index. A deferred experiment stays in Frontier with Blocked by reading `deferred → route #n`. A ticket ruled out of scope is removed from Frontier and gets one line in Ruled out. An internal choice (Via I) has no ticket: it is the Decision log line alone.
 
 ## Graduate fog
 

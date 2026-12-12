@@ -28,6 +28,8 @@ A seam is the public boundary tests observe behaviour at. Prefer existing seams 
 
 ## Quiz before publishing
 
+First check each item silently: can its first failing test — the behaviour asserted at its seam — be written from the item text alone? A declarative item (a config row, a label, a re-export) instead names the command that shows it took effect. An item that fails the check is shown in the quiz with what is missing; the rest are not singled out.
+
 Present the breakdown numbered — Title · Blocked by · What it delivers — and ask: is the granularity right (too coarse, too fine)? does each blocking edge genuinely gate? what should merge or split? Iterate until approved.
 
 ## Route item body
@@ -53,11 +55,21 @@ Published in dependency order, blockers first, as `meridian:slice` child items w
 
 ## Seams
 
-<where tests sit — confirmed above>
+<where tests sit — confirmed above>; first test: <the behaviour asserted there> | none — declarative; shown by <command>
+
+## Known locations
+
+- <path:line> @<sha> — <what is there> — from: <finding source>
+
+<or "None established.">
 
 ## From decisions
 
 - <decision ticket name (link)>
 ```
 
-No file paths or code snippets in the body; the prototype-derived exception above applies. Spikes deferred from experiments keep their place in the order. Never close or modify the parent map's tickets from a route item.
+**Known locations** is the one place a path belongs. An entry is admitted only from a finding the map records — a closed `meridian:scout` ticket, a prototype, or an orchestrator read written into the Decision log or a ticket comment — and names that source on its line; an unrecorded read cites nothing and is not admissible. Keep it to the handful of entries that save a builder a rediscovery, never an inventory of the module.
+
+The path is authoritative; the line is a hint that rots on the first edit above it. The `@<sha>` is the commit the finding read, so `git diff --name-only <sha>..origin/main -- <path>` tells a later session whether the entry can have moved; an entry without one stays valid. The list is a pointer set, not a contract: the implementer verifies each entry before editing, and one that has moved is corrected on the ticket rather than treated as a blocker. It is the raw material for a builder brief's **Background (verified — trust this)** block (`${CLAUDE_PLUGIN_ROOT}/skills/convoy/references/briefs.md` § Implement), not a replacement for it, and it never excuses a `rutter:scout` spawn when the item's file set is still uncertain.
+
+No code snippets outside the prototype-derived exception above, and no paths in **What to build** or **Acceptance criteria** — those rot. Spikes deferred from experiments keep their place in the order. Never close or modify the parent map's tickets from a route item.
