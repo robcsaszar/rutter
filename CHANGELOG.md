@@ -36,7 +36,10 @@ change is translated into this package's conventions rather than copied.
 - **The route gate.** Before meridian slices a route it restates the Destination
   and the closed decisions and waits for an accept.
 - **Known locations** on every route item: `path:line @sha`, each naming the
-  finding it came from, or `None established.`
+  finding it came from, or `None established.` An entry cites one line, never a
+  range. meridian checks them with one `rutter:verifier` spawn briefed in the
+  verifier's own claim format, `<id> path:line — <text> @<sha>`, so the script
+  can match literal text instead of answering `not a claim line`.
 - `skills/meridian/scripts/validate-map.mjs` — a shape check for a map body or a
   route item body. Needs only `node`; without it the skills say the check did not
   run.

@@ -1,6 +1,6 @@
 # Route session shapes
 
-Loaded in Phase 4. The spec shape, the slicing rules, and the route item body.
+Loaded in Phase 4. The spec shape, the slicing rules, the route item body, and the check on its Known locations.
 
 ## Spec shape — `plans/<slug>/SPEC.md`
 
@@ -70,6 +70,18 @@ Published in dependency order, blockers first, as `meridian:slice` child items w
 
 **Known locations** is the one place a path belongs. An entry is admitted only from a finding the map records — a closed `meridian:scout` ticket, a prototype, or an orchestrator read written into the Decision log or a ticket comment — and names that source on its line; an unrecorded read cites nothing and is not admissible. Keep it to the handful of entries that save a builder a rediscovery, never an inventory of the module.
 
-The path is authoritative; the line is a hint that rots on the first edit above it. The `@<sha>` is the commit the finding read, so `git diff --name-only <sha>..origin/main -- <path>` tells a later session whether the entry can have moved; an entry without one stays valid. The list is a pointer set, not a contract: the implementer verifies each entry before editing, and one that has moved is corrected on the ticket rather than treated as a blocker. It is the raw material for a builder brief's **Background (verified — trust this)** block (`${CLAUDE_PLUGIN_ROOT}/skills/convoy/references/briefs.md` § Implement), not a replacement for it, and it never excuses a `rutter:scout` spawn when the item's file set is still uncertain.
+An entry cites one line, never a range: a block is cited by the line that opens it. The path is authoritative; the line is a hint that rots on the first edit above it. The `@<sha>` is the commit the finding read, so `git diff --name-only <sha>..origin/main -- <path>` tells a later session whether the entry can have moved; an entry without one stays valid. The list is a pointer set, not a contract: the implementer verifies each entry before editing, and one that has moved is corrected on the ticket rather than treated as a blocker. It is the raw material for a builder brief's **Background (verified — trust this)** block (`${CLAUDE_PLUGIN_ROOT}/skills/convoy/references/briefs.md` § Implement), not a replacement for it, and it never excuses a `rutter:scout` spawn when the item's file set is still uncertain.
 
 No code snippets outside the prototype-derived exception above, and no paths in **What to build** or **Acceptance criteria** — those rot. Spikes deferred from experiments keep their place in the order. Never close or modify the parent map's tickets from a route item.
+
+## Checking Known locations
+
+Before publishing, one `rutter:verifier` spawn takes every item's entries, briefed in the verifier's own input format — one claim per line, `<id> <path>:<line> — <text> @<sha>`:
+
+```text
+Repo: <repo path>. Verify these claims:
+1 src/store.js:3 — `export function load(file) {` @<sha>
+2 src/store.js:9 — the save function's write to the target file @<sha>
+```
+
+Text wholly inside one pair of backticks is literal — copied from the file exactly, and matched by the verifier's script; anything else, a quoted span inside prose included, is a description the verifier reads. The entry's `@<sha>` moves to the end of the claim line. A range (`path:3-7`) or an `@<sha>` before the dash is not a claim line: the script answers it `UNSURE — not a claim line`, and the verifier is left to rewrite the brief. The tree is checked as it is now, so the brief carries no `check at <sha>`. CORRECTED fixes the entry's line, REJECTED drops the entry.
