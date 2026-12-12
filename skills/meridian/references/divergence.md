@@ -42,6 +42,14 @@ Extract only load-bearing assumptions — the approach collapses if one is false
 
 Kill rule: if every flip "turns out true somewhere", the flips were strawmen or the wheres were manufactured — redo the flips harder. Expect both halves as fixed expectations, not just possibilities: at least one flip dies for lack of a real "where", and at least one original assumption survives untouched.
 
+## Verb hunt
+
+*Symptom — the work is named as an artifact (a deck, a page, a report) and every idea is a variant of that artifact.*
+
+Strip the noun. Write what the artifact must get whom to do, in what time — "get busy people to believe a cause-and-effect story and decide under uncertainty in 30 minutes". From the verbs, list the fields whose practitioners do that work, including one that would attack it. From each field take one method, tool, or raw material and bridge it to the problem. Develop the bridges that change what gets built; kill the rest, named.
+
+Kill rule: a field whose contribution is a voice or a vocabulary and no method was a costume — kill it and say why. Expect about half the fields to die; a pass where every field survives took the title for the method.
+
 ## Meta-pattern scan
 
 Mandatory close of every pass, even a barren one. Look across everything the pass produced — survivors and dead alike — and state one structural observation that no single candidate contains: a belief every candidate secretly shared, an axis all the dead ones died on, a constraint that shaped everything. One or two sentences, written into Bearings. The list is the output; the scan is the insight.

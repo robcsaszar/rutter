@@ -1,6 +1,6 @@
 # Tracker: GitHub Issues
 
-Loaded when the workspace resolves to `github-issues`. All operations go through `gh`; confirm it is authenticated against this repo's remote before the first write (`gh auth status`). Sub-issues and issue dependencies are GitHub-native features — use them, and fall back to body conventions only where this repo's plan does not expose them.
+Loaded when the workspace resolves to `github-issues`. All operations go through `gh`; confirm it is authenticated against this repo's remote before the first write (`gh auth status`). Sub-issues and issue dependencies are GitHub-native features — use them, and fall back to body conventions only where this repo's plan does not expose them. A `gh issue …` call that fails with 403 "GraphQL is not available" (Claude Code cloud sessions) is done through REST instead: `gh api repos/{owner}/{repo}/issues[/<n>[/comments]]` with the same fields.
 
 Persisted line: `Tracker: github-issues · Map query: label meridian:map`
 
@@ -41,7 +41,7 @@ gh api -X POST "repos/{owner}/{repo}/issues/$MAP_NUM/sub_issues" -F sub_issue_id
 
 Route items (Phase 4) are created the same way with `meridian:slice` **plus a mode label** — `mode:agent` or `mode:human` — so an unattended transit run can tell what it may take. Task tickets carry the same pair. Route item body: `references/route.md` § Route item body.
 
-Route items are closed by the pull request that ships them (`Closes #<n>` in its body), never by hand; the map's Route checkbox is ticked once the item is closed.
+Route items are closed by the pull request that ships them (`Closes #<n>` in its body, one line per item — a list links only the first), never by hand; the map's Route checkbox is ticked once the item is closed.
 
 ## Wire blocking
 
@@ -64,10 +64,10 @@ gh issue edit <number> --add-assignee @me
 
 ## Frontier query
 
-Open, unassigned children of the map, then drop any with an open blocker.
+Open, unassigned children of the map — its sub-issues, never a repo-wide label search, which returns every map's tickets — then drop any with an open blocker.
 
 ```sh
-gh issue list --search "is:open no:assignee label:meridian:decision,meridian:scout,meridian:prototype,meridian:task" --json number,title,labels
+gh api "repos/{owner}/{repo}/issues/$MAP_NUM/sub_issues?per_page=100" --jq '[.[] | select(.state=="open" and (.assignees|length)==0 and any(.labels[].name; test("^meridian:(decision|scout|prototype|task)$"))) | {number, title}]'
 # for each: gh api "repos/{owner}/{repo}/issues/<number>/dependencies/blocked_by" --jq '[.[] | select(.state=="open")] | length'
 ```
 
@@ -83,7 +83,7 @@ gh issue close <number> --reason completed
 gh issue edit <map number> --body-file map.md   # after editing the Decision log locally
 ```
 
-An experiment ticket that defers to a spike stays open with a comment `Deferred → [<route item name>](<url>)`. A ticket ruled out of scope closes with `--reason "not planned"` and gets one line in the map's Ruled out.
+An experiment ticket that defers to a spike stays open with a comment `Deferred → [<route item name>](<url>)`. A ticket ruled out of scope closes with `--reason "not planned"` and gets one line in the map's Ruled out. An internal choice (Via I) has no ticket: it is the Decision log line alone.
 
 ## Graduate fog
 
