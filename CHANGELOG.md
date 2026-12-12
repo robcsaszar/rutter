@@ -22,8 +22,8 @@ change is translated into this package's conventions rather than copied.
   its claims. It matches quoted text exactly and returns VERIFIED, CORRECTED
   (the text is on one other line), REJECTED (the text or the path is absent) or
   UNSURE (the text is on several lines) per claim. A claim that only describes a
-  line comes back UNSURE with the line's text, for the verifier to settle by
-  reading. Needs Node 18 or later; no dependencies, no network, no key, no file
+  line, or that mixes quoted spans with prose, comes back UNSURE with the line's
+  text, for the verifier to settle by reading. A quote may itself hold backticks. Needs Node 18 or later; no dependencies, no network, no key, no file
   written. Without `node` the verifier checks every claim by hand. The file is
   new here, not vendored, so it has no entry in `.vendor-manifest.json`.
 - **Internal choices.** A choice that changes neither what gets built nor what
