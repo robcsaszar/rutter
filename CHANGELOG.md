@@ -48,8 +48,12 @@ change is translated into this package's conventions rather than copied.
 - convoy records a **baseline** of failing tests as well as lint warnings, each
   suite run on its own, and reports **Gates** — ran, not run, or absent — and a
   spawn ledger at close-out.
-- convoy declares a **Stop hook** that refuses a turn ending on a summary while
-  an unblocked route item is open.
+- convoy declares a **Stop hook** told to refuse a turn ending on a summary while
+  an unblocked route item is open. In headless runs it registers and fires once:
+  Claude Code removes a session-scoped `prompt` Stop hook as soon as the model
+  allows a stop, so it guards the first turn end only, and no documented field
+  keeps it. That it refuses a stop is unverified. `SECURITY.md` gives what was
+  observed.
 
 ### Changed
 

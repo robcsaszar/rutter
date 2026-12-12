@@ -74,15 +74,38 @@ installed plugin was not repeated for it.
 
 ### The stop check
 
-convoy also declares a `Stop` hook of type `prompt`. While convoy is loaded, each
-time the session is about to end a turn, a model reads the last message and
-refuses the stop if it ends on a summary or an offer to continue while an
-unblocked route item is still open. It allows the stop whenever the message
-shows a closed-out map, a question for you, a reported block, context near its
-limit, or no convoy at work, and whenever it cannot tell. It runs nothing and
-reaches nothing; it costs one small model call per turn end. `claude plugin
-validate` lists it as registered; that it fires from an installed plugin has
-not been verified end to end, as the spawn guard was.
+convoy also declares a `Stop` hook of type `prompt`. When a turn is about to
+end, a model reads the last message and is told to refuse the stop if it ends on
+a summary or an offer to continue while an unblocked route item is still open,
+and to allow it when the message shows a closed-out map, a question for you, a
+reported block, context near its limit, or no convoy at work, and whenever it
+cannot tell. It runs nothing and reaches nothing.
+
+What was observed, in three headless runs against the plugin loaded with
+`--plugin-dir` (Claude Code 2.1.346), from the debug log:
+
+- it **registers** when convoy loads ("Added session hook for event Stop");
+- it **fires** at the first turn end, as one model call;
+- each time, the model allowed the stop ("Prompt hook condition was met"), and
+  Claude Code then **removed the hook** ("Removed session hook for event Stop").
+  The two runs that worked a route ended four and three more turns after that;
+  none of those was evaluated.
+
+So the hook guards only until its first allow. Claude Code treats a session-scoped
+`prompt` hook on `Stop` as a stop condition, the mechanism `/goal` is built on,
+and clears it once the model judges the condition met. The hook sets no `once`;
+that field only adds removal, and the hooks reference documents no field that
+keeps a met hook registered. The spawn guard, a `command` hook registered the
+same way, stayed active for the whole run. Treat the hook as a check on the
+first turn end only: what keeps a convoy going after that is the skill's own
+rule against ending a turn on a summary, which is prose, not a control.
+
+That it **refuses** a stop has not been observed: no run reached a turn end the
+prompt should refuse while it was still registered.
+
+The model call ran on the session's own model in all three runs, not a small
+one: the hook names no `model`, and Claude Code chose the session's. Its cost
+is one call of that model per convoy session.
 
 ### Running unattended
 
