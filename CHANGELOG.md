@@ -15,6 +15,17 @@ change is translated into this package's conventions rather than copied.
 - **`rutter:verifier`** — checks that a cited path and line still hold what a
   claim says they hold. meridian uses it on a route item's Known locations,
   transit on gate 7, convoy before it takes a recommendation on your behalf.
+  It runs on `sonnet`: exact-text checks go to a script, so what is left to the
+  model is reading whether a described construct is written on a line or only
+  mentioned there, and a wrong reading sends a builder to the wrong line.
+- `bin/verify-claims.mjs` — the claim check `rutter:verifier` runs once over all
+  its claims. It matches quoted text exactly and returns VERIFIED, CORRECTED
+  (the text is on one other line), REJECTED (the text or the path is absent) or
+  UNSURE (the text is on several lines) per claim. A claim that only describes a
+  line comes back UNSURE with the line's text, for the verifier to settle by
+  reading. Needs Node 18 or later; no dependencies, no network, no key, no file
+  written. Without `node` the verifier checks every claim by hand. The file is
+  new here, not vendored, so it has no entry in `.vendor-manifest.json`.
 - **Internal choices.** A choice that changes neither what gets built nor what
   you see is no longer a ticket. The session decides it, logs it `Via I` with its
   reason and what would make it wrong, and lists it at the route gate, where you
@@ -58,7 +69,7 @@ change is translated into this package's conventions rather than copied.
   suites runs all of them, and that a run collecting zero tests checked nothing.
 - The spawn guard admits `rutter:verifier`. `rutter:refuter` is outside convoy's
   roster by design.
-- `SECURITY.md` covers both new agents. `rutter:refuter` holds a shell and
+- `SECURITY.md` covers both new agents and the script the verifier runs. `rutter:refuter` holds a shell and
   WebFetch, the same pair as `rutter:drill`, and the known risk names both.
 
 ### Fixed
