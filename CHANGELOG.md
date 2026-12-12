@@ -74,6 +74,12 @@ change is translated into this package's conventions rather than copied.
 
 ### Fixed
 
+- The run log moves from `.claude/log/` to `.rutter/log/` at the repository
+  root. Claude Code refuses writes under `.claude/` with nobody there to approve
+  them, even with an allow rule, so an unattended run could not write its briefs
+  and lost the resume check that reads a brief with no report as UNKNOWN. The
+  skills write `.rutter/.gitignore` holding `*`, which keeps the folder out of
+  every commit without editing your `.gitignore` or anything under `.git/`.
 - The GitHub frontier query read every map's tickets, because it searched the
   repository by label. It now reads the map's own sub-issues.
 - A pull request closing several route items linked only the first. Each item now

@@ -32,7 +32,7 @@ Resolve the map from the argument; none or several match → list them and stop.
 
 Snapshot `git status --porcelain` — the user's paths. Reconcile every open route item: `git log --grep "Closes #<n>\b"`; on a hit, `git merge-base --is-ancestor <sha> origin/main` — true means the user reopened it, so it is work; false means **committed, unpushed**, so it is done.
 
-Open the **log**: `.claude/log/<map>/` with `briefs/`, `reports/`, and `DECISIONS.md` seeded from the map's Decision log (one numbered entry per line: chose · rejected · why · reverses). It is gitignored and holds what the map should not — the exact words each agent was given and gave back. Resuming: a brief in `briefs/` with no report in `reports/` is an agent whose result is **UNKNOWN**, not "nothing found" — its item is work until gated.
+Open the **log**: `.rutter/log/<map>/` at the repo root — never under `.claude/`, which an unattended run cannot write — with `briefs/`, `reports/`, and `DECISIONS.md` seeded from the map's Decision log (one numbered entry per line: chose · rejected · why · reverses). Before its first file, write `.rutter/.gitignore` holding the one line `*` if it is absent: git then ignores the whole folder, that file included, so nothing in it shows in `git status` or reaches a commit, and the repo's own `.gitignore` and `.git/` stay untouched. The log holds what the map should not — the exact words each agent was given and gave back. Resuming: a brief in `briefs/` with no report in `reports/` is an agent whose result is **UNKNOWN**, not "nothing found" — its item is work until gated.
 
 Completion: one map, `main`, baseline, user paths, committed-unpushed items, and the log folder all recorded.
 
