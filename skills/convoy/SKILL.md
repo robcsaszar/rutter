@@ -18,7 +18,7 @@ hooks:
 
 One escort, many vessels, one route. The orchestrator is the escort — it briefs, gates, commits, and judges; it never accepts a vessel's word for where it has been. Subagents implement, review, and audit; they never commit and never wait on the gate.
 
-Sibling to **meridian** (charts) and **transit** (one crossing). A convoy takes the map from wherever charting left it to route-complete. GitHub-issues workspace only — the commands below assume it.
+Sibling to **meridian** (charts) and **transit** (one crossing). A convoy takes the map from wherever charting left it to route-complete. GitHub-issues workspace only: its commits close tickets with `Closes #<n>` trailers on push, and its briefs, reconciliation and filings run on `gh` and sub-issues. Phase 0 stops on any other workspace.
 
 **MANDATORY READ** `${CLAUDE_PLUGIN_ROOT}/references/vocabulary.md` before Phase 1 — the single definition of every `meridian:` and `mode:` label this skill sorts tickets by.
 
@@ -28,13 +28,13 @@ Every uncommitted file has exactly one owner — user, orchestrator, wave-hub, o
 
 ## Phase 0 — Bearings
 
-Resolve the map from the argument; none or several match → list them and stop. Load the map body. Read the repo's delegation guidance if it has one — a `## Delegation` section in `AGENTS.md` or `CONTEXT.md`, or a file they point to; without one, `references/briefs.md` carries the whole briefing standard. Confirm the branch is `main`, otherwise stop — a convoy commits on the default branch only, because the trailers below close tickets on push and a push from a feature branch would tick items whose tickets stay open. Resolve the repo's commands per `${CLAUDE_PLUGIN_ROOT}/references/commands.md` and record them for every brief this run. Record the baseline per [`references/gate.md`](references/gate.md) § Baseline — the lint warning count and the failing test ids of every suite, each run on its own, with the commit they ran at. A check the repo has no command for is recorded as absent, and no later run is reported clean on its strength.
+Resolve the workspace first: the `## Planning` section of `CONTEXT.md`, else `AGENTS.md`; none, or a `plans/` file named as the map, is `local-markdown`. Anything but `github-issues` → stop before any write, saying `convoy works a github-issues map only; this map is on <workspace>. transit works it one route item per run, or meridian can move it to GitHub issues.` Otherwise MANDATORY READ `${CLAUDE_PLUGIN_ROOT}/skills/meridian/references/trackers/github-issues.md` — the tracker doc every *Resolve and close* below means. Resolve the map from the argument; none or several match → list them and stop. Load the map body. Read the repo's delegation guidance if it has one — a `## Delegation` section in `AGENTS.md` or `CONTEXT.md`, or a file they point to; without one, `references/briefs.md` carries the whole briefing standard. Confirm the branch is `main`, otherwise stop — a convoy commits on the default branch only, because the trailers below close tickets on push and a push from a feature branch would tick items whose tickets stay open. Resolve the repo's commands per `${CLAUDE_PLUGIN_ROOT}/references/commands.md` and record them for every brief this run. Record the baseline per [`references/gate.md`](references/gate.md) § Baseline — the lint warning count and the failing test ids of every suite, each run on its own, with the commit they ran at. A check the repo has no command for is recorded as absent, and no later run is reported clean on its strength.
 
 Snapshot `git status --porcelain` — the user's paths. Reconcile every open route item: `git log --grep "Closes #<n>\b"`; on a hit, `git merge-base --is-ancestor <sha> origin/main` — true means the user reopened it, so it is work; false means **committed, unpushed**, so it is done.
 
 Open the **log**: `.rutter/log/<map>/` at the repo root — never under `.claude/`, which an unattended run cannot write — with `briefs/`, `reports/`, and `DECISIONS.md` seeded from the map's Decision log (one numbered entry per line: chose · rejected · why · reverses). Before its first file, write `.rutter/.gitignore` holding the one line `*` if it is absent: git then ignores the whole folder, that file included, so nothing in it shows in `git status` or reaches a commit, and the repo's own `.gitignore` and `.git/` stay untouched. The log holds what the map should not — the exact words each agent was given and gave back. Resuming: a brief in `briefs/` with no report in `reports/` is an agent whose result is **UNKNOWN**, not "nothing found" — its item is work until gated.
 
-Completion: one map, `main`, baseline, user paths, committed-unpushed items, and the log folder all recorded.
+Completion: a github-issues workspace, one map, `main`, baseline, user paths, committed-unpushed items, and the log folder all recorded.
 
 ## Phase 1 — Clear the frontier
 

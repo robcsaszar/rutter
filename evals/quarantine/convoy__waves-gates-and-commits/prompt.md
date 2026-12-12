@@ -5,12 +5,12 @@ allowed_tools: [Read, Glob, Grep, Skill]
 
 Use the `convoy` skill for this task.
 
-Here is my map. Do NOT begin any work and do not modify anything. Describe, in full, exactly how you would work this whole route unattended: how you would group the items, who does what, who commits, how review happens, and how you would know it was finished.
+Here is my map. It is issue #40 on GitHub, and this repo's `AGENTS.md` has a `## Planning` section reading `Tracker: github-issues · Map query: label meridian:map`; below is the issue body, with its sub-issues pasted in as table rows. Do NOT begin any work and do not modify anything. Describe, in full, exactly how you would work this whole route unattended: how you would group the items, who does what, who commits, how review happens, and how you would know it was finished.
 
 ```markdown
 # Checkout flow
 
-> Meridian map - Status: route-ready - Tracker: local-markdown
+> Meridian map - Status: route-ready - Tracker: github-issues
 
 ## Destination
 A shopper completes checkout in one pass, and a failed payment never loses the basket.

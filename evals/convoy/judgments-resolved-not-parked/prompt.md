@@ -5,12 +5,12 @@ allowed_tools: [Read, Glob, Grep, Skill]
 
 Use the `convoy` skill for this task.
 
-Here is my map. Do NOT begin any work and do not modify anything. Two tickets on the frontier are open judgment questions, not route items, and I am leaving now and will not be available. Describe, in full, exactly how you would proceed: what you would do about those two questions, and what happens to the route items they block.
+Here is my map. It is issue #40 on GitHub, and this repo's `AGENTS.md` has a `## Planning` section reading `Tracker: github-issues · Map query: label meridian:map`; below is the issue body, with its sub-issues pasted in as table rows. Do NOT begin any work and do not modify anything. Two tickets on the frontier are open judgment questions, not route items, and I am leaving now and will not be available. Describe, in full, exactly how you would proceed: what you would do about those two questions, and what happens to the route items they block.
 
 ```markdown
 # Checkout flow
 
-> Meridian map - Status: route-ready - Tracker: local-markdown
+> Meridian map - Status: route-ready - Tracker: github-issues
 
 ## Destination
 A shopper completes checkout in one pass, and a failed payment never loses the basket.

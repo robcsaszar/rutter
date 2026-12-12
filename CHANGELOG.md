@@ -80,6 +80,12 @@ change is translated into this package's conventions rather than copied.
   and convoy alike; convoy's had waited for the next gate, after its own writes. meridian
   runs the same check around its `rutter:scout`, `rutter:refuter` and
   `rutter:verifier` spawns, which it did not before.
+- convoy resolves the workspace first and stops before any write on a map that
+  is not on GitHub issues, naming transit as the way to work it. It had said
+  "GitHub-issues workspace only" without checking, and a run on a `plans/` map
+  improvised substitutes for the trailers and sub-issues it relies on. The two
+  convoy eval prompts now present a GitHub-issues map; the shipped case's
+  measurement was taken on a `plans/` map and has not been re-run.
 - The spawn guard admits `rutter:verifier`. `rutter:refuter` is outside convoy's
   roster by design.
 - `SECURITY.md` covers both new agents and the script the verifier runs. `rutter:refuter` holds a shell and
