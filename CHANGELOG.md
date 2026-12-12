@@ -71,6 +71,12 @@ change is translated into this package's conventions rather than copied.
 - Agent reports are bounded in lines rather than tokens. The builder, reviewer
   and refuter are told why a path appended to a test command that chains several
   suites runs all of them, and that a run collecting zero tests checked nothing.
+- The read-only check — `git status --porcelain -uall` before a read-only agent
+  and after it — takes its second snapshot the moment the agent returns, before
+  its output is read or the orchestrator writes outside the run log, in transit
+  and convoy alike; convoy's had waited for the next gate, after its own writes. meridian
+  runs the same check around its `rutter:scout`, `rutter:refuter` and
+  `rutter:verifier` spawns, which it did not before.
 - The spawn guard admits `rutter:verifier`. `rutter:refuter` is outside convoy's
   roster by design.
 - `SECURITY.md` covers both new agents and the script the verifier runs. `rutter:refuter` holds a shell and

@@ -33,9 +33,12 @@ variable, and writes no file; with `--at-commit` it runs `git rev-parse` and
 `git show`, and starts no other process. A claim that only describes a line is
 read by the agent itself, and so is every claim when `node` is missing. The
 agent's prose limits the shell to those two uses, and as with every row here the prose is not the control — the
-`tools:` line is. The skills that spawn a read-only agent compare
-`git status --porcelain -uall` before and after it and discard the output of one
-that wrote.
+`tools:` line is. meridian, transit and convoy take `git status --porcelain -uall`
+just before they spawn a read-only agent and again the moment it returns, before
+they read its output or write anything of their own outside the run log, and
+discard the output of one that wrote. The check sees a new path or a clean
+file that changed; an edit to a file that was already dirty leaves its status
+line as it was and is not seen.
 
 ### Known risk: drill and refuter
 
