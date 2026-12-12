@@ -2,7 +2,7 @@
 # PreToolUse guard on Agent while a convoy is active: only the pinned roster may be spawned.
 # Registered by convoy's SKILL.md frontmatter for the rest of the session.
 # Ships in the plugin's bin/; invoked by absolute ${CLAUDE_PLUGIN_ROOT} path.
-roster='rutter:(scout|builder|reviewer|auditor|sweeper|drill)'
+roster='rutter:(scout|builder|reviewer|auditor|sweeper|drill|verifier)'
 raw=$(cat)
 tool=$(printf '%s' "$raw" | sed -n 's/.*"tool_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)
 [ "$tool" = "Agent" ] || exit 0

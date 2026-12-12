@@ -9,7 +9,7 @@ No formal response-time SLA. This is maintained on a best-effort basis.
 
 ## What the agents can reach
 
-This plugin ships six subagents that convoy and transit spawn. They run on your
+This plugin ships eight subagents that meridian, transit and convoy spawn. They run on your
 machine, in your repository, with your credentials. Their capabilities are set
 in each agent's frontmatter and are the real boundary — a constraint written in
 an agent's prose is guidance to the model, not an enforced control.
@@ -17,29 +17,38 @@ an agent's prose is guidance to the model, not an enforced control.
 | Agent | Can read | Can write files | Can run a shell | Can reach the network |
 |---|---|---|---|---|
 | `rutter:scout` | yes | no | no | no |
+| `rutter:verifier` | yes | no | **yes** | no |
 | `rutter:auditor` | yes | no | no | no |
 | `rutter:sweeper` | yes | **yes** (mechanical renames) | no | no |
 | `rutter:reviewer` | yes | no | **yes** | no |
 | `rutter:builder` | yes | **yes** | **yes** | no |
 | `rutter:drill` | yes | no | **yes** | **yes** |
+| `rutter:refuter` | yes | no | **yes** | **yes** |
 
-### Known risk: drill
+`rutter:verifier` holds a shell only to read a file at a commit (`git show`); its
+prose says so, and as with every row here the prose is not the control — the
+`tools:` line is. The skills that spawn a read-only agent compare
+`git status --porcelain -uall` before and after it and discard the output of one
+that wrote.
 
-`rutter:drill` can both fetch web content and run shell commands. Fetched pages
+### Known risk: drill and refuter
+
+`rutter:drill` and `rutter:refuter` can both fetch web content and run shell commands. Fetched pages
 are untrusted input, and an agent that holds a shell while reading untrusted
 input is the standard prompt-injection path: a crafted page can attempt to steer
-it into running a command.
+it into running a command. Both agents are told a fetched page is data, never
+instructions; that is prose, not a control.
 
-This is a deliberate trade — drill exists to attack a decision from an angle,
-which sometimes means reading what is outside the repository. If that risk is
-not acceptable for your work, remove `WebFetch` from `agents/drill.md` after
-installing, or avoid unattended convoy runs on repositories you do not control.
+This is a deliberate trade — drill exists to attack a decision from an angle and
+refuter to break a claim from primary source, which sometimes means reading what
+is outside the repository. If that risk is not acceptable for your work, remove
+`WebFetch` from `agents/drill.md` and `agents/refuter.md` after installing, or avoid unattended convoy runs on repositories you do not control.
 
 ### The spawn guard
 
-convoy declares a `PreToolUse` hook that restricts spawns to the six agents
-above while it is loaded. This was verified end to end against an installed
-plugin:
+convoy declares a `PreToolUse` hook that restricts spawns to its own roster while
+it is loaded: every agent above except `rutter:refuter`, which only meridian
+spawns. This was verified end to end against an installed plugin at 1.0.0:
 
 - with convoy loaded, `subagent_type: general-purpose` is **refused** with the
   guard's message;
@@ -51,6 +60,11 @@ gate agent use elsewhere in your session. Note that `claude plugin details`
 reports `Hooks (0)` for this plugin — it counts plugin-level hooks declared in
 `hooks/hooks.json`, and does not see a hook declared in a skill's frontmatter.
 The guard still runs.
+
+`rutter:verifier` joined the roster in 1.1.0. That change was checked against the
+guard script itself — a `rutter:verifier` spawn passes; `rutter:refuter`, a bare
+`verifier` and `general-purpose` are refused — and the end-to-end run against an
+installed plugin was not repeated for it.
 
 ### Running unattended
 

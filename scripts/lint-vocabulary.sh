@@ -20,7 +20,7 @@ hits=$(grep -rnE '(pnpm|yarn|bun) [a-z:]+|npm run [a-z:]+' skills/ agents/ --inc
 [ -n "$hits" ] && report 3 "hardcoded build command — resolve via references/commands.md instead" "$hits"
 
 # 4. Agent references must be namespaced; bare names resolve to a different agent.
-hits=$(grep -rnE '`(scout|builder|reviewer|auditor|sweeper|drill)`' skills/ agents/ 2>/dev/null || true)
+hits=$(grep -rnE '`(scout|builder|reviewer|auditor|sweeper|drill|refuter|verifier)`' skills/ agents/ 2>/dev/null || true)
 [ -n "$hits" ] && report 4 "bare agent reference — plugin agents only resolve as rutter:<agent>" "$hits"
 
 # 5. No origin-project residue.

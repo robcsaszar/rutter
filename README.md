@@ -63,7 +63,18 @@ Every ticket carries one type label, and tasks and route items also declare a mo
 
 ## Agents
 
-The plugin ships the roster convoy and transit spawn, each with a pinned model, effort and tool list: `rutter:scout`, `rutter:builder`, `rutter:reviewer`, `rutter:drill`, `rutter:auditor`, `rutter:sweeper`.
+The plugin ships the agents the three skills spawn, each with a pinned model, effort and tool list:
+
+| Agent | Does | Spawned by |
+|---|---|---|
+| `rutter:scout` | Finds where something is; returns paths and lines, never an answer | all three |
+| `rutter:verifier` | Checks that a cited path and line still hold what a claim says they hold | all three |
+| `rutter:builder` | Implements one briefed route item, test-first. The only agent that edits code | transit, convoy |
+| `rutter:reviewer` | Tries to break committed work | transit, convoy |
+| `rutter:refuter` | Tries to disprove one claim or recommendation before it is put to you | meridian |
+| `rutter:drill` | Attacks every option on a judgment from one assigned angle | convoy |
+| `rutter:auditor` | Audits every surface a map touched, in one pass | convoy |
+| `rutter:sweeper` | Applies an exact list of renames to a doc tree | convoy |
 
 They resolve **only** by their namespaced name. A project-level agent of the same bare name coexists rather than overriding, so dropping your own `builder.md` into `.claude/agents/` will not change what these skills spawn.
 
@@ -75,7 +86,7 @@ Nothing here hardcodes a package manager. Each skill resolves your repo's comman
 
 - **convoy assumes a GitHub-issues workspace** for its full phase set.
 - **Distribution through claude.ai organization settings is unsupported**, because that channel forbids the `bin/` directory the guard ships in.
-- **`rutter:drill` can fetch web pages and run shell commands.** That combination is a prompt-injection path; it is a deliberate trade, and [`SECURITY.md`](SECURITY.md) explains how to remove it. That file also states exactly what each agent can reach.
+- **`rutter:drill` and `rutter:refuter` can fetch web pages and run shell commands.** That combination is a prompt-injection path; it is a deliberate trade, and [`SECURITY.md`](SECURITY.md) explains how to remove it. That file also states exactly what each agent can reach.
 
 ## License
 
