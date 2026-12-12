@@ -2,6 +2,8 @@ name: 🧭 Transit
 
 # One unattended transit per run. Copy to .github/workflows/ and commit only on an explicit yes.
 # Requires: CLAUDE_CODE_OAUTH_TOKEN secret. Optional: TRANSIT_PR_CAP repo variable (default 2).
+# Also copy afk-settings.json (beside this file in the plugin) to .github/transit-afk-settings.json:
+# it denies any tool call that would wait on a permission prompt, so an unattended run never hangs on one.
 # PRs opened with GITHUB_TOKEN do not trigger CI; the transit's local checks are the only gate unless a PAT is used.
 
 on:
@@ -57,10 +59,16 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           allowed_bots: "github-actions[bot]"
+          # Uncomment to print the model's messages and tool results in the job log, so a run
+          # that stops without writing still says why. Off by default: a tool result can hold
+          # a secret the run read, and the log is readable by everyone who can read the repo.
+          # show_full_output: true
           prompt: |
             Use the transit skill (from the rutter plugin) and run exactly one transit in AFK mode.
             The workspace is the `## Planning` section of CONTEXT.md, else AGENTS.md.
             Only tickets that pass every AFK gate are eligible; if none pass, stop without writing.
             TRANSIT_PR_CAP is ${{ vars.TRANSIT_PR_CAP || 2 }}.
+          # To pin the run's model and effort, add e.g. `--model <model id>` and `--effort medium` below.
           claude_args: |
+            --settings .github/transit-afk-settings.json
             --allowedTools "Read,Write,Edit,Glob,Grep,Bash,Agent,Task"

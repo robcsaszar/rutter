@@ -12,7 +12,7 @@ A transit is one crossing of the meridian: one ticket, claimed, resolved by its 
 
 1. **Mode.** HITL unless the invocation carries `--afk` or the run is unattended — a schedule, workflow, or Routine prompt says so. AFK never asks a person anything; a question it cannot avoid ends the run through the release step in Phase 3.
 2. **Workspace.** Read the `## Planning` section of `CONTEXT.md`, else `AGENTS.md`, for the tracker and the map query. None → `local-markdown`: the map is a `plans/<slug>.md` file and no tracker is assumed from repo signals. Then **MANDATORY READ** `${CLAUDE_PLUGIN_ROOT}/skills/meridian/references/trackers/<tracker>.md` — every tracker operation below (claim, frontier query, blocking, resolve, close, graduate fog) is done its way, never improvised. Also **MANDATORY READ** `${CLAUDE_PLUGIN_ROOT}/references/vocabulary.md`, the single definition of every `meridian:` and `mode:` label; never infer a label's meaning from its name. And **MANDATORY READ** `${CLAUDE_PLUGIN_ROOT}/references/commands.md` — resolve this repo's test, typecheck and lint commands once, at the start, and put the resolved strings in every brief; never assume a package manager.
-3. **Map.** Load the map body only — Destination, Bearings, Decision log, Route — never every ticket. On local-markdown the file is the body and its Frontier table is the ticket list. Load every skill named on the map's Bearings → Consult line.
+3. **Map.** Load the map body only — Destination, Bearings, Decision log, Route — never every ticket. On local-markdown the file is the body and its Frontier table is the ticket list. Load every skill named on the map's Bearings → Consult line. Run the map check on it — `node "${CLAUDE_PLUGIN_ROOT}/skills/meridian/scripts/validate-map.mjs" map <file or ->` — and, on a tracker, `item -` on a claimed route item's body in Phase 1; carry any `ERROR` or `WARN` lines into the run's comment — they never block a transit. No `node` here, or exit 2 → the comment says the check did not run.
 
 Completion criterion: mode, tracker doc, and map body are in context.
 
@@ -32,7 +32,9 @@ Run the gate top-down on a candidate; the first failed row rejects it.
 
 On local-markdown the gate reads the file: a ticket is a Frontier row or a Route line; its label is the Type column or the Route list; the claim is the Claimed by column; blockers are the Blocked by column; mode is the `[agent]` / `[human]` marker, research rows counting as AFK. Every map write — claim, resolution, log line, Route tick — is a commit on the run's `transit/<slug>` branch, carried by its PR; gate 4 is the concurrency guard.
 
-Candidates come from two queries, both the tracker doc's way: its frontier query for decision tickets, and the same query with the label list replaced by `meridian:slice` for route items — the doc's frontier query omits route items by design. On local-markdown, route items are the map's Route list.
+Gate 7's method: a fact cited `@<sha>` stands when `git diff --name-only <sha>..origin/main -- <its paths>` prints nothing. Every moved or sha-less fact goes to one `rutter:verifier` spawn, all such facts together, before any question is sent.
+
+Candidates come from two queries, both the tracker doc's way: its frontier query for decision tickets, and the same query with the type labels replaced by `meridian:slice` for route items — the doc's frontier query omits route items by design. On local-markdown, route items are the map's Route list.
 
 Gates 4 and 6 use one read of open PRs — `gh pr list --state open --json number,headRefName,body` (Jira or local: the repo's git remote) — plus `git ls-remote --heads origin 'transit/*'`. A ticket is covered when a PR body contains `Closes #<n>` or a head `transit/*` branch names its slug. The cap count is the number of open PRs whose head starts with `transit/` — the same filter `assets/transit-run.yml` uses — compared to `TRANSIT_PR_CAP`, default 2.
 
@@ -51,7 +53,7 @@ MANDATORY READ [`references/dispatch.md`](references/dispatch.md), only the sect
 | `meridian:scout` | AFK | a researcher reads the primary sources, returns cited findings | `delve` |
 | `meridian:decision` | HITL | grilling rounds; glossary sharpened as terms land | none — folded into the recipe |
 | `meridian:prototype` | HITL | throwaway prototype the user reacts to | `prototype` |
-| `meridian:task` | declared | do it, or hand the human a precise checklist | none |
+| `meridian:task` | declared | do it, or walk the human through it step by step | none |
 | `meridian:slice` | declared | implement the slice at its seams, review, PR | `tdd`, `rutter:reviewer` agent |
 
 Judgment and experiment tickets never reach this phase in AFK — gate 5 keeps them out. A research ticket named in HITL still resolves by a researcher; the Mode column says who may take a ticket, not who runs it.
@@ -62,7 +64,7 @@ Completion criterion: the recipe's own completion line is met — an answer with
 
 **Decision tickets** — judgment, research, experiment, task — in this order:
 
-1. Resolution comment on the ticket: the answer; the evidence, or the user's words; options killed for cause with their reasons. A research finding that implies a decision becomes a new `meridian:decision` ticket carrying your recommendation and its main weakness — never the decision itself. Test: could two competent people read the same evidence and reasonably act differently? Yes → judgment ticket; no → the fact goes in the log line only. A defect found outside the ticket's scope is a `meridian:task` with `mode:agent` under the map, never an unlabelled issue.
+1. Resolution comment on the ticket: the answer; the evidence — cited paths as `path:line @<short sha>` read at — or the user's words; options killed for cause with their reasons. A research finding that implies a decision becomes a new `meridian:decision` ticket carrying your recommendation and its main weakness — never the decision itself. Test: could two competent people read the same evidence and reasonably act differently? No → the fact goes in the log line only. Yes, and the answer changes what gets built or what a user sees → judgment ticket. Yes, but it changes neither → decide it; the log line reads Via I, with the reason and what would make it wrong. A defect found outside the ticket's scope is a `meridian:task` with `mode:agent` under the map, never an unlabelled issue.
 2. Close as completed. An experiment deferred to a spike stays open marked deferred, and the spike is created as a `meridian:slice` item.
 3. One Decision log line on the map: ticket name, linked — gist — Via.
 4. Ripple: newly surfaced decisions → tickets, create then wire; fog the answer made statable → a ticket, and the line leaves Fog; a ticket now beyond the Destination — its answer would change no Route item that serves the Destination sentence → closed as not planned plus one Ruled out line; tickets the answer invalidated → updated or closed with a one-line reason, never orphaned.
@@ -70,7 +72,7 @@ Completion criterion: the recipe's own completion line is met — an answer with
 **Route items:**
 
 1. Branch `transit/<slug>` from `main`; commits follow the repo's AGENTS.md conventions.
-2. PR body: the ticket's acceptance list with every box ticked and its evidence beside it — grep output, test name, screenshot — then `Closes #<n>` — on local-markdown, the route item's name and the map path instead — then every assumption made without a human. The ticket stays open; the merge closes it — a hand-closed item with an unmerged PR reads as shipped to every session that follows.
+2. PR body: the ticket's acceptance list with every box ticked and its evidence beside it — grep output, test name, screenshot, from a command the session ran, never a builder's own MET line — then the Gates section, then `Closes #<n>` — on local-markdown, the route item's name and the map path instead — then every assumption made without a human, internal choices included, each with its reason. The ticket stays open; the merge closes it — a hand-closed item with an unmerged PR reads as shipped to every session that follows.
 3. Comment the PR link on the ticket. Leave the map's Route checkbox alone for now.
 
 **Map upkeep, every run:** tick Route items whose ticket is closed — on local-markdown, whose PR is merged; mark the map done when all are.
@@ -81,18 +83,20 @@ Completion criterion: the ticket is closed with a log line, or open with a PR li
 
 ## Spawning
 
-- Roles with a pinned model, effort, and tool list ship with this plugin — `rutter:scout` (locations), `rutter:builder` (a briefed slice), `rutter:reviewer` (committed hashes). Spawn them by `subagent_type` using the namespaced name: plugin agents do not resolve bare, and a project-level agent of the same bare name coexists rather than overriding, so the bare form is a different agent. A research subagent has no role file and is spawned `general-purpose` with `model: sonnet` set explicitly, because an unset model inherits the session's.
+- Roles with a pinned model, effort, and tool list ship with this plugin — `rutter:scout` (locations), `rutter:builder` (a briefed slice), `rutter:reviewer` (committed hashes), `rutter:verifier` (gate 7 premises). Spawn them by `subagent_type` using the namespaced name: plugin agents do not resolve bare, and a project-level agent of the same bare name coexists rather than overriding, so the bare form is a different agent. A research subagent has no role file and is spawned `general-purpose` with `model: sonnet` set explicitly, because an unset model inherits the session's.
 - Every spawn's brief is written to `.claude/log/<ticket-slug>/briefs/NN-<agent>.md` before the call and its report saved to `reports/NN.md` on return — a brief with no report is an UNKNOWN result, not a clean one. The folder is gitignored.
-- `git status --porcelain` before and after a `rutter:scout` or `rutter:reviewer`; a difference means it wrote, and its output is discarded.
+- `git status --porcelain -uall` before and after a `rutter:scout`, `rutter:verifier`, or `rutter:reviewer`; a difference means it wrote, and its output is discarded.
 
 ## Scheduling
 
-`assets/transit-run.yml` is a GitHub Actions wrapper — cron plus `workflow_dispatch`, one AFK transit per run, the PR cap enforced by a shell step before the model starts. Copy it into `.github/workflows/` and commit it only when the user asks; unattended writes to a shared tracker are never opted into silently. A Claude Routine works the same way: fresh session per fire, prompt "run one transit in AFK mode on the map matching the Planning section's query". Do not read `assets/transit-run.yml` or `evals/` during a run — the yml is copied, never followed; evals are for `ai-forge-eval`.
+`assets/transit-run.yml` is a GitHub Actions wrapper — cron plus `workflow_dispatch`, one AFK transit per run, the PR cap enforced by a shell step before the model starts. Copy it into `.github/workflows/` and commit it only when the user asks; unattended writes to a shared tracker are never opted into silently. A Claude Routine works the same way: fresh session per fire, prompt "run one transit in AFK mode on the map matching the Planning section's query". The wrapper passes a copy of `assets/afk-settings.json`, which denies any tool call that would wait on a permission prompt, so the run continues instead of hanging on a question nobody is there to answer; copy it beside the workflow, to the path the yml names. Do not read `assets/transit-run.yml` or `evals/` during a run — the yml is copied, never followed; evals are for `ai-forge-eval`.
 
 ## Error handling
 
 - Tracker doc unreadable mid-run → stop before any write; report the path.
 - The repo's checks red on a route item, or the cap reached → no PR; comment the state on the ticket; release — unreviewed PR floods are how the previous unattended roster died.
+- AFK: an ordinary obstacle — a command error, a timeout, a locked file, an empty result, a failing tool — is diagnosed and worked through with the access the run has (retry, fix the request, another tool or source). The run ends early only at a stop this file names or at a deliberate block: a hook refusal, withheld access, an off-limits path. A turn that ends on a summary, an offer to continue, or a list of what remains has not released the ticket.
+- AFK: a ticket passes every gate, but an acceptance criterion needs something the runner lacks — a device or simulator, a signed-in account, a secret, a person's eyes → do not claim it. Comment once on the ticket naming what the runner lacks and that it needs `mode:human` or a split; a ticket that already carries that comment gets none. Then take the next candidate. The label stays as it is: a relabel is the user's call.
 - Preferred skill file present but unreadable → use the fallback recipe and say so in the resolution.
 - The user-named ticket fails gate 1 (two `meridian:` labels or none) → HITL names the conflict, asks which label to keep, fixes the label, then re-runs the gate; AFK skips it and picks the next candidate.
 

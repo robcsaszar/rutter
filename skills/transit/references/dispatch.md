@@ -12,6 +12,8 @@ One section per label. Loaded in Phase 2 — read only the section for the claim
 - [meridian:slice](#meridianslice)
 - [PR body](#pr-body)
 
+Walking a person through human-only work has its own file, [`human-walk.md`](human-walk.md), loaded only when a recipe below says so.
+
 ## Preferred skill or fallback
 
 Where a recipe says *resolution comment*, on local-markdown that is the Decision log row plus, when the detail exceeds a line, a note under `plans/<slug>/` linked from the row. Where it says *label*, on local-markdown that is the Type column or the `[agent]` / `[human]` marker.
@@ -20,7 +22,7 @@ Check `.claude/skills/<skill>/SKILL.md`. Present → read it and follow it, with
 
 ## meridian:scout
 
-Mode: AFK. Resolved by a **researcher** — a `general-purpose` subagent spawned with `model: sonnet`, returning text and writing nothing to the tracker. Not the `rutter:scout` agent: that one returns file locations only, never an answer. Its prompt carries the ticket's `## Question` as the whole scope, the map's Destination for context, and the rules below.
+Mode: AFK. Resolved by a **researcher** — a `general-purpose` subagent spawned with `model: sonnet`, returning text and writing nothing to the tracker. Not the `rutter:scout` agent: that one returns file locations only, never an answer. Its prompt carries the ticket's `## Question` as the whole scope, the names of the tickets it blocks as the decisions its findings must serve, the map's Destination for context, and the rules below.
 
 **Preferred — `delve`.** Put the path to `.claude/skills/delve/SKILL.md` in the researcher's prompt and tell it to follow the Research workflow with two substitutions: step 1 (clarify scope) is replaced by the ticket's Question, since no user is present; and "suggest a search" becomes "run the search". Use delve's multi-source mode when the Question names two or more sources — one subagent per source, one identical extraction schema, all spawned in one message.
 
@@ -43,6 +45,7 @@ Mode: HITL. No preferred skill; the method is folded here.
 ❓ **Q1** - **<title>**: <body — may run several paragraphs, includes 2–4 concrete options>
 
 ➡️ <recommended option> — <why, one or two lines>. Main weakness: <named>.
+Rivals lose because: <option> — right only if <condition>, which does not hold: <evidence>; …
 
 ---
 
@@ -81,13 +84,13 @@ Completion: the user has reacted to a running artifact, or the spike exists; the
 
 ## meridian:task
 
-Mode: declared by its second label. Nothing to decide — work that must happen before a decision can. `mode:agent` → do it with the session's own tools. `mode:human` → hand the user a precise checklist and stop until they report back. The resolution records what was done and **every resulting fact later tickets depend on** — where a credential lives, a new URL, a row count, an access grant.
+Mode: declared by its second label. Nothing to decide — work that must happen before a decision can. `mode:agent` → do it with the session's own tools. `mode:human` → walk the person through it — MANDATORY READ [`human-walk.md`](human-walk.md). A person who leaves mid-walk gets the remaining steps in the release comment. The resolution records what was done and **every resulting fact later tickets depend on** — where a credential lives, a new URL, a row count, an access grant.
 
 Completion: the work is done or checklisted, and every downstream fact is in the resolution comment.
 
 ## meridian:slice
 
-Mode: declared by its second label. `mode:human` in HITL: implement with the person present; the human-only parts — manual test, design call, access — are asked for in-session as they arise, and the PR's Assumptions section reads "none". In AFK gate 5 already rejected it.
+Mode: declared by its second label. `mode:human` in HITL: implement with the person present; the human-only parts — manual test, design call, access — are walked per [`human-walk.md`](human-walk.md) as they arise, and the PR's Assumptions section lists internal choices only. In AFK gate 5 already rejected it.
 
 Read, in this order: the ticket — What to build, Acceptance criteria, Seams, Blocked by, From decisions; the Decision log lines it cites; the map's spec if one exists; `CONTEXT.md` for vocabulary; ADRs in the area.
 
@@ -100,7 +103,8 @@ Before writing, a "where is X" goes to a `rutter:scout` agent, never to the sess
 - Red before green: a failing test at the seam, then only the code that passes it. One seam, one test, one minimal implementation per cycle — never all tests first, never all code first.
 - Tests observe behaviour through the public interface, never internals; the expected value comes from an independent source (spec, worked example, known-good literal), never recomputed the way the code computes it.
 - Refactoring belongs to review, not to the red → green cycle.
-- Typecheck regularly, single test files regularly, the full suite once at the end. The commands are the repo's — AGENTS.md names them.
+- A declarative edit — a config row, a label, a re-export — gets no new test; the PR's Acceptance evidence names the command that shows it took effect (`shown by <command>`). A pattern, wildcard, condition, order, or computed value is logic and gets its red-first test.
+- Typecheck regularly, single test files regularly, the full suite once at the end — each with the command Phase 0 resolved. One file means the repo's *test one file* command, never its full *test* command with a path appended: where that script chains several commands, the path reaches only the last of them and every suite runs. A run that collected zero tests checked nothing.
 
 **Review — preferred `rutter:reviewer` agent** over the branch's commits, `git log main..HEAD`, once the slice is committed: the brief's Context is the ticket's What to build and the invariants its Seams name; the Focus list is the acceptance criteria, highest-stakes first, each with the attack worth attempting; Suites are the test files the slice touched. CONFIRMED findings are fixed as their own commits; PLAUSIBLE ones get one look, then a comment on the ticket. Quote the ticket line beside every spec gap the review surfaces.
 
@@ -121,9 +125,13 @@ Completion: every acceptance box has evidence; the repo's checks are green; revi
 
 - [x] <criterion> — evidence: <grep output / test name / screenshot>
 
+## Gates
+
+- <command> — ran: <result> | not run: <why>; would catch <what> | absent: <the check that does not exist yet>
+
 ## Assumptions
 
-- <anything decided without a human, one line each, or "none">
+- <anything decided without a human — internal choices included — one line each with its reason, or "none">
 
 Closes #<n>
 ```
