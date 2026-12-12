@@ -4,6 +4,7 @@ What the orchestrator runs at Phase 3 and Phase 6b — the per-item checklist, t
 
 ## Contents
 
+- [Baseline](#baseline)
 - [Checklist](#checklist)
 - [Line endings](#line-endings)
 - [Partial-hunk staging](#partial-hunk-staging)
@@ -11,11 +12,29 @@ What the orchestrator runs at Phase 3 and Phase 6b — the per-item checklist, t
 - [Attributing a failure](#attributing-a-failure)
 - [Ticking by ancestry](#ticking-by-ancestry)
 
+## Baseline
+
+Taken at Phase 0, and again whenever `HEAD` moved since the last convoy commit. The commands are the ones Phase 0 resolved (`${CLAUDE_PLUGIN_ROOT}/references/commands.md`); nothing here names a toolchain.
+
+Run every suite on its own. Read what the repo's *test* command expands to first: one that chains several suites (`a && b && c`) stops at the first red suite and hides the rest, so each link — the root suite, each package's or module's suite — is run separately.
+
+```sh
+log=.claude/log/<map>
+{ git rev-parse HEAD
+  <lint command> 2>&1 | tail -3                        # the warning count
+  <suite command> 2>&1 | <keep the failing-test lines>  # once per suite, prefixed with the suite's name
+} > "$log/baseline.txt"
+```
+
+Keep one stable id per failing test or file — its name or path — never a line that carries a timing or a count, which differs on every run. A check the repo has no command for is one line, `absent: <lint | tests | typecheck>`: a stated gap, never a pass.
+
+A `baseline.txt` whose first line is not the current `HEAD` is stale. The gate runs the suites the same way: a failing id listed in `baseline.txt` is pre-existing, any other is the item's.
+
 ## Checklist
 
 The additions to the repo's verify-then-commit, applied per item at Phase 3:
 
-1. Compare the lint count to the baseline; a new warning in a touched file is the agent's, whatever it says.
+1. Compare the lint count and the failing test ids to `baseline.txt`; a new warning in a touched file, or a failing id not on the list, is the agent's, whatever it says.
 2. For the one acceptance criterion that carries risk — a visibility rule, a data-path move, a deletion — trace it yourself.
 3. When a fix moves data off one path onto another, grep every **consumer** of the old path, not the one the report mentions. "Unaffected" describes the thing it looked at.
 4. Write the orchestrator-owned lines the agent reported. Stage by explicit path; one item per commit, carrying `Closes #<n>`. A wave-hub file is staged whole into the wave's **last** item's commit, never hunk-split; each earlier commit's message names the commit that completes it. § Partial-hunk staging stays for the rare file no wave owns.
@@ -24,11 +43,12 @@ The additions to the repo's verify-then-commit, applied per item at Phase 3:
 7. A test file deleted on the strength of its name is restored from HEAD and read by its imports before it goes.
 8. An agent report that replaces the item's named seam — "no harness renders this", "tested the helper instead" — is a gap: file it on the map and do not accept the substitute as the seam. Three such reports in a row once shipped three pages nobody had rendered.
 9. When any end-to-end spec changed in this convoy, the end-to-end suite runs once before Phase 6 — a changed spec is the one place a convoy can corrupt shared data without a unit test ever failing.
-10. An acceptance criterion the orchestrator can only meet by *narrowing* a logged decision ("gate the content, keep the tiles") is a judgment ticket, filed and resolved by the Phase 1 predicate before the commit — never a reading applied at the gate and noted on the map afterwards.
+10. A test file that existed before the item and that the item touched: every removed or changed assertion line (`git diff -U0 -- <file>`, the lines that assert) is named under the builder's DEVIATIONS with its reason — unnamed, the item is reverted. A builder writes both the test and the code; an edited old assertion is how a regression passes its own gate.
+11. An acceptance criterion the orchestrator can only meet by *narrowing* a logged decision ("gate the content, keep the tiles") is a judgment ticket, filed and resolved by the Phase 1 predicate before the commit — never a reading applied at the gate and noted on the map afterwards.
 
 Paths in `git status` that no owner claims get attributed at the gate — `git diff` against the wave's reports — or restored, before any re-snapshot can mistake them for the user's. A report saying "pre-existing", "unrelated", or "not mine" is a claim to verify — agents have called their own unformatted file "pre-existing", deleted a domain test suite as "the staging test", and called a consumer "unaffected" after removing its input. Check against `git status` and the baseline first; attribute a disowned failure by the failing suite's imports (§ Attributing a failure). A failure that holds on the baseline and belongs to no item is filed as a `meridian:task` with `mode:agent` under the map, with the reproduction and the commit it holds on; the gate proceeds against the baseline.
 
-Gate fails on a path outside the item's predicted ∪ reported ∪ orchestrator set → not this item's failure; re-gate after that path's owner reports. Otherwise: under thirty lines across one or two files, fix and re-gate; larger, revert the item's scope — `git restore <paths>` for tracked, `rm` for untracked it added; a reported path another report also names is left in place and both items fail — comment the failing output on the ticket, re-queue it. Twice re-queued → leave it open with the output; the map says why.
+Gate fails on a path outside the item's predicted ∪ reported ∪ orchestrator set → not this item's failure; re-gate after that path's owner reports. Otherwise: under thirty lines across one or two files, fix and re-gate; larger, save the attempt first — `git diff -- <paths> > .claude/log/<map>/reverted/NN-<item>.patch`, plus a copy of each untracked file it added — then revert the item's scope — `git restore <paths>` for tracked, `rm` for untracked it added; a reported path another report also names is left in place and both items fail. Comment the failing output on the ticket and re-queue it with a new brief: the first brief plus the failing output, the patch path as evidence of what failed — not a starting point — and what this brief changes. The same brief twice is the same failure twice. A second failure means the item is mis-sliced: comment both failures and patches on the ticket; with the user away, file the split as route items per `${CLAUDE_PLUGIN_ROOT}/skills/meridian/references/route.md` and log it, with the user present leave it open, marked `needs re-slice` in the report.
 
 ## Line endings
 
@@ -71,6 +91,13 @@ The grep is a gate, not a report — a printed `1` has been committed straight p
 ```
 
 ## Attributing a failure
+
+Check the check before the code:
+
+- A path appended to the repo's full *test* command can run every suite: where that script chains several commands, arguments reach only the last of them. One file is the resolved *test one file* command, run inside the package or module that owns the file.
+- A run that collected zero tests, or a grep with empty output, has checked nothing — read the count and the exit code, not the silence.
+- A stale generated directory or build output fails on code that is fine: regenerate it the repo's own way, then re-run.
+- A line-based grep cannot see a construct that spans lines; read the file at the hit.
 
 An agent cannot attribute a failure across the wave: stash is forbidden and a suite cannot run against `git show HEAD:<file>` in a temp path. "Reproduces on a clean checkout of that file" restores the test, not the source another item changed. The gate attributes by imports: the failing suite's imports against the wave's predicted sets — the item whose file it imports owns the failure, whatever its report says.
 
