@@ -84,7 +84,7 @@ Nothing here hardcodes a package manager. Each skill resolves your repo's comman
 
 ## Known limits
 
-- **convoy assumes a GitHub-issues workspace** for its full phase set.
+- **convoy works a GitHub-issues map only.** Its commits close issues by `Closes #<n>` trailer and it files new work as sub-issues. On a `plans/` file or Jira it stops before writing anything and says so; transit works such a map one route item per run.
 - **transit and convoy write a `.rutter/` folder** at the repository root: the brief each agent was given and the report it returned. It carries its own `.gitignore` holding `*`, so git ignores it without any change to yours; a resumed convoy reads it, so delete it only once the map is closed out.
 - **The map shape check needs `node`.** It is one dependency-free script. On a machine without it the skills say the check did not run; they do not report the map as clean.
 - **The verifier's claim check uses `node` when it is there.** `bin/verify-claims.mjs` is one dependency-free script (Node 18+) that matches quoted text exactly; it makes no network call and writes nothing. Without `node`, `rutter:verifier` checks every claim by reading and its report says `SCRIPT: not run`.
