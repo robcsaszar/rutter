@@ -10,9 +10,9 @@ Completion: every rendered item has a capture on its ticket or an open visual-ch
 
 ## Phase 6 — Report
 
-Update the map: fog from the reviews, user paths left in the tree, foreign commits seen. File a route item for every gap an agent surfaced (see NEVER); Phase 6b does the same for the fog and declined findings the convoy itself wrote. Push nothing unless asked in the invocation. Tick a Route item only when `git merge-base --is-ancestor <sha> origin/main` holds; until then it is **committed, unpushed**, a state the report names with its commit range. The Route section says **shipped** only after Phase 5b's captures or tickets exist and Phase 6b has filed its tickets — ancestry ticks the boxes, 5b and 6b gate the word.
+Update the map: fog from the reviews, user paths left in the tree, foreign commits seen. File a route item for every gap an agent surfaced (see NEVER); Phase 6b does the same for the fog and declined findings the convoy itself wrote. Push nothing unless asked in the invocation. A push that goes through a pull request lists every route item it ships as its own `Closes #<n>` line in the PR body — a list or range links only the first — and is checked with `gh pr view <n> --json closingIssuesReferences`. Tick a Route item only when `git merge-base --is-ancestor <sha> origin/main` holds; until then it is **committed, unpushed**, a state the report names with its commit range. The Route section says **shipped** only after Phase 5b's captures or tickets exist and Phase 6b has filed its tickets — ancestry ticks the boxes, 5b and 6b gate the word.
 
-Report: items shipped, bugs the reviews caught that the gate could not, anything reverted, what is still open, and what is pushed.
+Report: items shipped, bugs the reviews caught that the gate could not, anything reverted, what is still open, and what is pushed. Then **Gates**, one line per gate: `ran: <command> → <result>`, `not run: <command> — <why>; would catch <what>`, or `absent: <the check that does not exist yet>` — a gate left out reads as passed. Then one **ledger** line counted from the log folder: spawns per agent (`briefs/`), briefs with no report, re-queues, reverts.
 
 ## Phase 6a — Human handoff
 

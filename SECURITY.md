@@ -66,9 +66,26 @@ guard script itself — a `rutter:verifier` spawn passes; `rutter:refuter`, a ba
 `verifier` and `general-purpose` are refused — and the end-to-end run against an
 installed plugin was not repeated for it.
 
+### The stop check
+
+convoy also declares a `Stop` hook of type `prompt`. While convoy is loaded, each
+time the session is about to end a turn, a model reads the last message and
+refuses the stop if it ends on a summary or an offer to continue while an
+unblocked route item is still open. It allows the stop whenever the message
+shows a closed-out map, a question for you, a reported block, context near its
+limit, or no convoy at work, and whenever it cannot tell. It runs nothing and
+reaches nothing; it costs one small model call per turn end. `claude plugin
+validate` lists it as registered; that it fires from an installed plugin has
+not been verified end to end, as the spawn guard was.
+
 ### Running unattended
 
 convoy is designed to work a whole route with nobody watching. Before doing that
 on a repository that matters, know that `rutter:builder` edits files and runs
 your repo's commands, and that nothing here pushes unless you ask.
+
+transit's workflow template passes `afk-settings.json`, which sets
+`permissions.denyInsteadOfPrompting`: a tool call that would have waited on a
+permission prompt is denied instead, so a run with nobody watching fails closed
+on that call rather than hanging on it.
 

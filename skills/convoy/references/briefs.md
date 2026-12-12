@@ -11,6 +11,7 @@ One template per roster agent. The agent's body (`${CLAUDE_PLUGIN_ROOT}/agents/<
 - [Drill (drill)](#drill-drill)
 - [Doc sweep (sweeper)](#doc-sweep-sweeper)
 - [Locate (scout)](#locate-scout)
+- [Verify (verifier)](#verify-verifier)
 - [The ping](#the-ping)
 
 ## Implement (builder)
@@ -32,6 +33,10 @@ diff should look like, not what the feature is for. Name the seam tests observe.
 
 ## Tests (required)
 <Seam named. 4–6 behaviours to assert, each one line. Prior art file named.>
+
+## Commands
+<the strings Phase 0 resolved, one per line: test one file, typecheck, lint on named files.
+A check the repo has no command for is written `none` — never left for the agent to guess.>
 
 ## Off-limits
 Other agents are editing: <the wave's other predicted sets>.
@@ -78,7 +83,8 @@ visibility rules, data that must never reach a client, snapshots that must freez
 4. Anything that <the invariant from Context> would forbid.
 
 ## Suites
-<the test files that cover the touched code — the ones to rerun>
+<the test files that cover the touched code — the ones to rerun — and the resolved
+*test one file* command to run each with, or `none`>
 ```
 
 Name the attacks. Without them the review returns opinions; with them it returned, in one session, an import path that bypassed validation, an image dropped on edit, arithmetic mangled by an emphasis parser, and an unbounded URL — none visible to the gate.
@@ -88,10 +94,12 @@ Name the attacks. Without them the review returns opinions; with them it returne
 Once, after the last route item commits.
 
 ```text
-Audit the UI code changed by <map> in <repo path>.
+Audit the UI code changed by <map> in <repo path>. Base commit: <the commit before the map's first convoy commit>.
 
 ## Files
-<numbered list, one line each: path and what changed there>
+<numbered list, one line each: path, what changed there, and the line ranges the map
+changed — the hunk headers of `git diff -U0 <base> -- <path>`. The auditor holds no
+shell, so the ranges are how it tells the map's lines from pre-existing ones.>
 
 ## Settled decisions
 <the Decision-log lines that touch these surfaces, verbatim, numbered as on the map>
@@ -113,7 +121,10 @@ has delegated the call.
 <A, B, C — verbatim>
 
 ## Your angle
-<one of: cost to reverse | what the codebase already does | what breaks at scale>
+<one of: cost to reverse | what the codebase already does | what breaks at scale | what the field's best practitioner would do>
+
+## Test one file
+<the resolved command, for an experiment ticket a single run can settle, or `none`>
 ```
 
 Different angles so the findings differ; the orchestrator judges.
@@ -130,6 +141,10 @@ Commit <hash> renamed these. Apply EXACTLY these pairs, whole-word, case as give
 
 ## Skip
 <the lines the orchestrator already wrote — quoted>
+
+## In flight
+<every path `git status --porcelain -- <tree>` shows modified, or `none` — the sweeper
+holds no shell and leaves these files alone>
 ```
 
 The orchestrator gates it like any item: the grep it named, the tombstone grep, then its own commit. Sentences the sweep reports are the orchestrator's to reword.
@@ -144,6 +159,18 @@ Also try: <the other spellings the orchestrator knows — the DB column, the eve
 ```
 
 The list comes back; the orchestrator reads the files. A scout's line is a pointer, never a finding.
+
+## Verify (verifier)
+
+Phase 1, before taking a recommendation: every premise it rests on that has no `@<sha>`, or whose cited paths changed since that sha (`git diff --name-only <sha>..origin/main -- <paths>`). One spawn, all such premises.
+
+```text
+Repo: <repo path>. Verify these claims:
+<id> <path>:<line> — `<the literal text the premise quotes>` @<sha>
+<id> <path>:<line> — <what the premise says is there>
+```
+
+A CORRECTED or REJECTED premise demotes the ticket to drill.
 
 ## The ping
 
