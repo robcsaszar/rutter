@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 // Shape check for meridian artifacts — the parts route.md and PLAN.template.md fix, nothing more.
-//   node validate-map.mjs map  <file|->   map body: the seven sections, in order; Decision log Via values
+//   node validate-map.mjs map  <file|->   map body: the seven sections, in order; the Decision log and Frontier
+//                                         tables unbroken; Decision log row numbers and Via values
 //   node validate-map.mjs item <file|->   route item body: required headings in order, checkbox criteria,
 //                                         Known locations entries that name their source, no paths where they rot
 // `-` reads stdin, so a tracker body pipes in: gh issue view <n> --json body --jq .body | node validate-map.mjs item -
 // Needs only Node; a repo without it skips the check and says so (see SKILL.md § The map check).
-// Prints `ERROR <rule> — <detail>` and `WARN <rule> — <detail>` lines.
-// Exit 0: no errors (warnings allowed). Exit 1: rejected — at least one ERROR. Exit 2: usage or unreadable input.
+// Prints `ERROR <rule> — <detail>` and `WARN <rule> — <detail>` lines, then one summary line:
+// `OK`, `OK — <n> warning(s)`, or `REJECTED — <n> error(s)[, <n> warning(s)]`. No summary line means it did not run.
+// Exit 0: OK (warnings allowed). Exit 1: REJECTED — at least one ERROR. Exit 2: usage or unreadable input, on stderr.
 import { readFileSync, realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
@@ -19,8 +21,11 @@ function sections(body) {
   const out = [];
   for (const [i, line] of body.split("\n").entries()) {
     const h = line.match(/^## (.+?)\s*$/);
-    if (h) out.push({ name: h[1], line: i + 1, text: [] });
-    else if (out.length) out.at(-1).text.push(line);
+    if (h) out.push({ name: h[1], line: i + 1, text: [], lines: [] });
+    else if (out.length) {
+      out.at(-1).text.push(line);
+      out.at(-1).lines.push({ no: i + 1, text: line });
+    }
   }
   return out;
 }
@@ -38,17 +43,45 @@ function inOrder(found, wanted, report) {
   }
 }
 
+// The rows of a section's table: every `|` line after the header and delimiter rows. Markdown ends a
+// table at the first line that is not a row, so a `|` line after that renders as text, not as a row:
+// reported as a split, and the rows past it are still returned so each one is checked.
+function tableRows(section, report) {
+  const rows = [];
+  let state = "before"; // before → header → body → after
+  for (const { no, text } of section.lines) {
+    const isRow = text.trimStart().startsWith("|");
+    if (state === "before") {
+      if (isRow) state = "header";
+    } else if (state === "header") {
+      state = isRow ? "body" : "after"; // the delimiter row
+    } else if (isRow) {
+      if (state === "after") {
+        report("ERROR", "table-split", `## ${section.name} table ends before line ${no}; that row and any after it render outside the table — remove the break`);
+        state = "body";
+      }
+      rows.push({ no, text });
+    } else if (state === "body" || text.trim() === "") {
+      state = "after";
+    }
+  }
+  return rows;
+}
+
 export function validateMap(body) {
   const issues = [];
   const report = (level, rule, detail) => issues.push({ level, rule, detail });
   const found = sections(body);
   inOrder(found, MAP_SECTIONS, report);
+  const frontier = found.find((s) => s.name === "Frontier");
+  if (frontier) tableRows(frontier, report);
   const log = found.find((s) => s.name === "Decision log");
-  for (const row of log?.text ?? []) {
-    const cells = row.split("|").map((c) => c.trim());
-    if (cells.length < 5 || !/^\d+$/.test(cells[1])) continue;
+  for (const { no, text } of log ? tableRows(log, report) : []) {
+    const cells = text.split("|").map((c) => c.trim());
+    if (cells.length < 5) continue;
+    if (!/^\d+$/.test(cells[1])) report("WARN", "row-number", `Decision log row at line ${no} has # "${cells[1]}" — number every row`);
     const via = cells[cells.length - 2];
-    if (!VIA.test(via)) report("WARN", "via", `Decision log row ${cells[1]} has Via "${via}"`);
+    if (!VIA.test(via)) report("WARN", "via", `Decision log row ${cells[1]} (line ${no}) has Via "${via}"`);
   }
   return issues;
 }
@@ -107,5 +140,13 @@ if (invokedDirectly()) {
   }
   const issues = kind === "map" ? validateMap(body) : validateItem(body);
   for (const i of issues) console.log(`${i.level} ${i.rule} — ${i.detail}`);
-  process.exit(issues.some((i) => i.level === "ERROR") ? 1 : 0);
+  const count = (level, word) => {
+    const n = issues.filter((i) => i.level === level).length;
+    return n ? `${n} ${word}${n === 1 ? "" : "s"}` : "";
+  };
+  const errors = count("ERROR", "error");
+  const warnings = count("WARN", "warning");
+  if (errors) console.log(`REJECTED — ${[errors, warnings].filter(Boolean).join(", ")}`);
+  else console.log(warnings ? `OK — ${warnings}` : "OK");
+  process.exit(errors ? 1 : 0);
 }

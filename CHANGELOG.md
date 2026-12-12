@@ -42,7 +42,10 @@ change is translated into this package's conventions rather than copied.
   can match literal text instead of answering `not a claim line`.
 - `skills/meridian/scripts/validate-map.mjs` — a shape check for a map body or a
   route item body. Needs only `node`; without it the skills say the check did not
-  run.
+  run. It reports a Decision log or Frontier table split by a blank line — the
+  rows past the break render as text — checks every row past it too, and warns on
+  a Decision log row with no number. Its last line is always a verdict, `OK` or
+  `REJECTED`, so a clean run is never empty output; the skills read that line.
 - A fifth divergence move, **Verb hunt**, for work named as an artifact.
 - `skills/transit/references/human-walk.md` — how transit walks a person through
   work only they can do, with secrets kept out of the conversation.
