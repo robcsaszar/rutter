@@ -32,7 +32,7 @@ Run the gate top-down on a candidate; the first failed row rejects it.
 
 On local-markdown the gate reads the file: a ticket is a Frontier row or a Route line; its label is the Type column or the Route list; the claim is the Claimed by column; blockers are the Blocked by column; mode is the `[agent]` / `[human]` marker, research rows counting as AFK. Every map write — claim, resolution, log line, Route tick — is a commit on the run's `transit/<slug>` branch, carried by its PR; gate 4 is the concurrency guard.
 
-Gate 7's method: a fact cited `@<sha>` stands when `git diff --name-only <sha>..origin/main -- <its paths>` prints nothing. Every moved or sha-less fact goes to one `rutter:verifier` spawn, all such facts together, before any question is sent.
+Gate 7's method: a fact cited `@<sha>` stands when `git diff --name-only <sha>..origin/main -- <its paths>` prints nothing. Every moved or sha-less fact goes to one `rutter:verifier` spawn, all such facts together, before any question is sent — briefed one claim per line in the verifier's input format, `<id> path:line — <text> [@<sha>]`, by the rules of `${CLAUDE_PLUGIN_ROOT}/skills/meridian/references/route.md` § Checking Known locations: which text is literal, one line and never a range, the `@<sha>` last.
 
 Candidates come from two queries, both the tracker doc's way: its frontier query for decision tickets, and the same query with the type labels replaced by `meridian:slice` for route items — the doc's frontier query omits route items by design. On local-markdown, route items are the map's Route list.
 
