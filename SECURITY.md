@@ -33,12 +33,26 @@ variable, and writes no file; with `--at-commit` it runs `git rev-parse` and
 `git show`, and starts no other process. A claim that only describes a line is
 read by the agent itself, and so is every claim when `node` is missing. The
 agent's prose limits the shell to those two uses, and as with every row here the prose is not the control — the
-`tools:` line is. meridian, transit and convoy take `git status --porcelain -uall`
-just before they spawn a read-only agent and again the moment it returns, before
-they read its output or write anything of their own outside the run log, and
-discard the output of one that wrote. The check sees a new path or a clean
-file that changed; an edit to a file that was already dirty leaves its status
-line as it was and is not seen.
+`tools:` line is.
+
+meridian, transit and convoy take `git status --porcelain -uall` just before
+they spawn a read-only agent and again the moment it returns, before they read
+its output or write anything of their own outside the run log, and discard the
+output of one that wrote. The check covers the repository's working tree and
+nothing else. It sees a new path or a clean file that changed. It does not see a
+write outside the repository, such as a file under `/tmp`, and it does not see an
+edit to a file that was already dirty, which leaves its status line as it was. It
+finds a write after the agent has returned; it prevents none.
+
+What limits a read-only agent is its `tools:` line and your host's permission
+settings. `rutter:scout` and `rutter:auditor` hold no tool that writes. The
+read-only agents with a shell — `rutter:verifier`, `rutter:reviewer`,
+`rutter:drill` and `rutter:refuter` — can write wherever that shell is allowed
+to, and only your permission settings decide where that is. In a live run a
+read-only reviewer tried four times to write a probe script under `/tmp`; the
+check could not have seen it, and what stopped it each time was the session's
+tool allowlist. Under broad shell permissions, a read-only agent can write
+outside the repository and nothing here will report it.
 
 ### Known risk: drill and refuter
 
