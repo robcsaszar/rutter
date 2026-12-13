@@ -2,6 +2,27 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows [SemVer](https://semver.org/).
 
+## [1.1.1] - 2026-12-13
+
+Three follow-ups to 1.1.0.
+
+### Changed
+
+- transit's gate 7 briefs its `rutter:verifier` spawn one claim per line in the
+  verifier's input format, `<id> path:line — <text> [@<sha>]`, by the rules in
+  meridian's § Checking Known locations: text wholly inside one pair of
+  backticks is literal, anything else a description, one line and never a
+  range. It had named the spawn without saying how to write the claims.
+- `SECURITY.md` says what the read-only check covers: the repository's working
+  tree. A write outside the repository, such as under `/tmp`, and an edit to a
+  file that was already dirty are not seen. What limits a read-only agent is its
+  `tools:` line and your permission settings; in a live run a reviewer's four
+  attempts to write a probe script under `/tmp` were stopped by the session's
+  tool allowlist.
+- The shipped convoy eval case, `judgments-resolved-not-parked`, is re-measured
+  on its GitHub-issues prompt: 0.92 ± 0.10 with the plugin against 0.04 ± 0.08
+  without, +0.88, at n=10 per arm on 2026-12-13 with a `sonnet` judge.
+
 ## [1.1.0] - 2026-12-12
 
 Ports what the origin project learned in the eleven weeks since 1.0.0. Each
@@ -226,6 +247,7 @@ permanent redirect keeps existing clone URLs and release links working.
 
 - Initial release: meridian skill.
 
+[1.1.1]: https://github.com/robcsaszar/rutter/releases/tag/v1.1.1
 [1.1.0]: https://github.com/robcsaszar/rutter/releases/tag/v1.1.0
 [1.0.0]: https://github.com/robcsaszar/rutter/releases/tag/v1.0.0
 [0.3.0]: https://github.com/robcsaszar/rutter/releases/tag/v0.3.0
