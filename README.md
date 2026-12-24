@@ -91,6 +91,8 @@ Nothing here hardcodes a package manager. Each skill resolves your repo's comman
 - **Distribution through claude.ai organization settings is unsupported**, because that channel forbids the `bin/` directory the guard and the claim check ship in.
 - **`rutter:drill` and `rutter:refuter` can fetch web pages and run shell commands.** That combination is a prompt-injection path; it is a deliberate trade, and [`SECURITY.md`](SECURITY.md) explains how to remove it. That file also states exactly what each agent can reach.
 
+The rest of my skills and agents are listed at [nhg.design/skills](https://nhg.design/skills).
+
 ## License
 
 [MIT](LICENSE) © Rob Csaszar
