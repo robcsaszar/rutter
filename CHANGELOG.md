@@ -20,10 +20,20 @@ All notable changes to this project are documented here. Format follows [Keep a 
   one pull request. The rules come from what broke in that run — fifteen
   builders that each ran the full suite, a machine that slept, working files
   lost with a temp folder, a draft pull request whose checks all skipped.
+- The gate is proved with a small in-fence change that the workflow's path
+  filter matches, and a run must start within five minutes; the closing
+  window before the stop time is one hour, or two CI runs plus fifteen minutes
+  when that is longer; a repo that refuses `--no-verify` is pushed with hooks
+  on.
 - No eval case ships for voyage yet. In the origin project three planning
   scenarios scored 16 of 16 expectations with the skill against 9 of 16
   without, one run per arm, graded by the author; that is a quick check, not a
   benchmark.
+
+### Changed
+
+- `AGENTS.md` and `CONTRIBUTING.md` describe the plugin as it is: four skills,
+  their boundaries, and the lint a change must pass.
 
 ## [1.1.1] - 2026-12-13
 

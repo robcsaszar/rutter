@@ -20,7 +20,7 @@ The invocation must give all five. One missing → ask for every missing one in 
 |---|---|---|
 | Goal | the result wanted, in the owner's words | "less duplication, more tests" |
 | KPI | a count that means done, and the command that counts it | 100 commits in one pull request |
-| Stop time | a clock time; the last hour is for Phase 5 only | 07:00 |
+| Stop time | a clock time; the closing window before it is for Phase 5 only — one hour, or two CI runs plus fifteen minutes when that is longer | 07:00 |
 | Fence | what the run may touch, and what it may not | no dependencies, no schema, no public API |
 | Lane cap | most builders at one time | 5 |
 
@@ -36,7 +36,7 @@ The fence binds the work, not the run's own record: the handoff file under `plan
 2. A logbook for this slug exists → resume: read it, reconcile with `git log` and `git worktree list`, continue at the phase it names. Git wins where they differ.
 3. Fill the logbook's Ground section from the repo, every field: the resolved commands; each refusal a lane will meet in the hook and permission config; the paths of other sessions (`git worktree list`, open pull requests, uncommitted files in the main checkout), off-limits for the whole run.
 4. Keep the machine awake for the whole window with the platform's own command; it needs power.
-5. **Prove the gate.** Read the CI workflow files: what starts a run, what skips one (a draft, a branch prefix, an author, a path filter), what a merge to the default branch starts. Make the branch, push one commit, open the pull request **ready**, and wait until a run has started. Every check `skipping`, or no run → fix the cause now, or set `gate=local` and write why.
+5. **Prove the gate.** Read the CI workflow files: what starts a run, what skips one (a draft, a branch prefix, an author, a path filter), what a merge to the default branch starts. Make the branch, push one small change inside the fence that the workflow's path filter matches — an empty commit can miss it — open the pull request **ready**, and wait at most five minutes for a run to start. Every check `skipping`, or no run → fix the cause now, or set `gate=local` and write why.
 6. Tell the owner in one short message: the orders as understood, the gate, what the run will not do, how pushes are made, and that one handoff file may be committed. Then go; wait for a reply only when an order was missing.
 
 Completion: logbook written with orders, commands, refusals, off-limits paths, the pull request number, and one CI run seen started — or `gate=local` with its reason.
@@ -66,7 +66,7 @@ Lane rules, in every brief:
 - Nothing local checks the whole, so the lane reads its own diff for what the suite would find (§ Lane lists what).
 - The report shape of § Lane, also when the lane stops early.
 
-Before each spawn, read the clock and the spend. Start no lane that cannot report before the last hour, or whose likely cost passes 80% of the ceiling. Set a timer for one hour before the stop time; when it fires, go to Phase 5 whatever is running.
+Before each spawn, read the clock and the spend. Start no lane that cannot report before the closing window, or whose likely cost passes 80% of the ceiling. Set a timer for the start of the closing window; when it fires, go to Phase 5 whatever is running.
 
 A lane that goes silent: read its worktree (`git log`, `git status`), then one ping with § The ping. Still silent → take its commits without a report and log "no report".
 
@@ -80,7 +80,7 @@ The orchestrator picks each lane's commits onto the run's branch, oldest first, 
 
 - The keeper is the only one that pushes. The orchestrator and the lanes commit.
 - Once per interval it reads CI on the last push. Green → push what has landed since. Red → fix first, then push. The interval is one hour, and never shorter than one CI run: a push cancels the run in flight.
-- Pushes skip local pre-push hooks (`git push --no-verify`): a hook that runs the suite is the stall this method removes.
+- Pushes skip local pre-push hooks (`git push --no-verify`): a hook that runs the suite is the stall this method removes. The repo's rules or permissions refuse `--no-verify` → push with hooks on, and say so in the departure message.
 - A red is fixed in the source, or in the test only when a commit changed that behaviour on purpose; the keeper logs which, and never weakens an assertion to get green.
 
 **Gate `local`.** No keeper. With no lane running, the orchestrator runs the full gate once per wave. Green → push. Red → fix by the keeper's rules or revert the commit that caused it, then run it again. In Phase 5 and in every completion line, read "CI green" as "the full local gate green on the head commit".
@@ -97,7 +97,7 @@ After each wave, write one line in the logbook: KPI now, KPI gained, tokens spen
 
 Then decide, in this order:
 
-1. KPI met, or the last hour before the stop time → Phase 5.
+1. KPI met, or the closing window has begun → Phase 5.
 2. Spend at 80% of the ceiling → no new lane; land what runs; Phase 5.
 3. Two waves in a row with a yield under half of the best wave → no new survey; finish the queue; Phase 5. What is left costs more than it gives.
 4. Queue not empty → Phase 2. Queue empty → Phase 1. A survey that adds nothing, with no area left → Phase 5, reason "no work left".

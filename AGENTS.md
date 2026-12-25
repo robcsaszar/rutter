@@ -2,20 +2,29 @@
 
 ## Mission
 
-This repo publishes the `meridian` skill for others to install. There is no build, no tests, no runtime of its own; the deliverable is the contents of `skills/meridian/`. Judge changes by one test: would a stranger who installs this skill into their own project get a correct, generically useful planning workflow out of it?
+This repo publishes the `rutter` plugin for others to install: four skills (`meridian`, `transit`, `convoy`, `voyage`), the agents they spawn under `agents/`, and the shared references under `references/`. There is no build and no runtime of its own; the deliverable is what the plugin manifest loads. Judge changes by one test: would a stranger who installs this plugin into their own project get a correct, generically useful workflow out of it?
+
+| Skill | Job | Boundary |
+|---|---|---|
+| `meridian` | charts a body of work into a map and a route | never implements |
+| `transit` | works one ticket | never two in one run |
+| `convoy` | works a whole github-issues map | never without a map |
+| `voyage` | runs unattended toward a goal, with no map | never past an order, never a merge without a grant |
 
 ## Judgment boundaries
 
 NEVER:
-- Never let the skill implement the work it plans — the boundary at the route handoff is the design.
+- Never let a skill cross its boundary in the table above — the handoff between skills is the design.
+- Never let a skill invent a limit, a decision or a result the owner did not give: meridian's honesty rules and voyage's orders are the same rule.
 
 ASK:
-- Ask before adding a second skill; this repo is intentionally single-skill.
-- Ask before restructuring the diagnose → diverge → converge → route flow or removing the honesty rules.
+- Ask before adding a fifth skill, or moving a job from one skill to another.
+- Ask before restructuring meridian's diagnose → diverge → converge → route flow or removing the honesty rules.
 - Ask before changing the license or copyright holder.
 
 ALWAYS:
-- Keep the skill's content generic — it must read as planning guidance for any project, never tied to one codebase or tracker product.
+- Keep every skill, agent and reference generic — it must read as guidance for any project, never tied to one codebase, package manager or tracker product. `bash scripts/lint-vocabulary.sh` checks part of this; run it before a commit.
+- Refer to plugin agents by their namespaced name (`rutter:builder`) and to shared files through `${CLAUDE_PLUGIN_ROOT}`.
 
 ## Releasing
 
