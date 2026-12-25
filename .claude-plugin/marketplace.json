@@ -8,8 +8,8 @@
     {
       "name": "rutter",
       "source": "./",
-      "description": "A plan-to-done pipeline in one plugin: meridian charts a body of work into a durable decision map and a route of tracer-bullet tickets, transit works one ticket at a time, and convoy sails a whole map to done under one orchestrator. Ships the agents they spawn and a single shared ticket vocabulary.",
-      "version": "1.1.1"
+      "description": "A plan-to-done pipeline in one plugin: meridian charts a body of work into a durable decision map and a route of tracer-bullet tickets, transit works one ticket at a time, convoy sails a whole map to done under one orchestrator, and voyage runs a long unattended session toward a goal with no map, held by a KPI, a stop time, a fence and a lane cap. Ships the agents they spawn and a single shared ticket vocabulary.",
+      "version": "1.2.0"
     }
   ]
 }

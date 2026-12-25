@@ -2,6 +2,39 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows [SemVer](https://semver.org/).
 
+## [1.2.0] - 2026-12-26
+
+### Added
+
+- **voyage**, a fourth skill: a long unattended session toward a goal, with no
+  map. The invocation gives five orders — goal, KPI, stop time, fence, lane cap
+  — and the skill asks for any that is missing before the owner leaves; it
+  never fills one in. Read-only surveys find the work, builders in their own
+  worktrees make one commit per item with light checks only, and CI is the
+  gate: one keeper agent is the only one that pushes, once per interval, and
+  fixes a red run before the next push. A sounding after each wave records the
+  KPI gained per million tokens; two waves under half of the best wave end the
+  surveying. It ends with a ready pull request, never a merge without a grant,
+  and a handoff file when work is left.
+- Ported from the origin project after one overnight run there: 199 commits in
+  one pull request. The rules come from what broke in that run — fifteen
+  builders that each ran the full suite, a machine that slept, working files
+  lost with a temp folder, a draft pull request whose checks all skipped.
+- The gate is proved with a small in-fence change that the workflow's path
+  filter matches, and a run must start within five minutes; the closing
+  window before the stop time is one hour, or two CI runs plus fifteen minutes
+  when that is longer; a repo that refuses `--no-verify` is pushed with hooks
+  on.
+- No eval case ships for voyage yet. In the origin project three planning
+  scenarios scored 16 of 16 expectations with the skill against 9 of 16
+  without, one run per arm, graded by the author; that is a quick check, not a
+  benchmark.
+
+### Changed
+
+- `AGENTS.md` and `CONTRIBUTING.md` describe the plugin as it is: four skills,
+  their boundaries, and the lint a change must pass.
+
 ## [1.1.1] - 2026-12-13
 
 Three follow-ups to 1.1.0.
@@ -247,6 +280,7 @@ permanent redirect keeps existing clone URLs and release links working.
 
 - Initial release: meridian skill.
 
+[1.2.0]: https://github.com/robcsaszar/rutter/releases/tag/v1.2.0
 [1.1.1]: https://github.com/robcsaszar/rutter/releases/tag/v1.1.1
 [1.1.0]: https://github.com/robcsaszar/rutter/releases/tag/v1.1.0
 [1.0.0]: https://github.com/robcsaszar/rutter/releases/tag/v1.0.0
