@@ -110,6 +110,18 @@
     "skills/transit/references/human-walk.md": {
       "origin": "skills/transit/references/human-walk.md",
       "origin_sha256": "198087d8866c7dc1f202d96c4b4eaa386f4858201dd8e9a5a4601e137fe350dc"
+    },
+    "skills/voyage/SKILL.md": {
+      "origin": "skills/voyage/SKILL.md",
+      "origin_sha256": "d784e8ca69fbcad1c1193fd710a3fa353309b41d80352599830a8e6c2ecfa936"
+    },
+    "skills/voyage/references/briefs.md": {
+      "origin": "skills/voyage/references/briefs.md",
+      "origin_sha256": "bc4b4f3c563f3ab8f6d4e04ace6ba15426c2726354a45f4c59bd2d11b995217d"
+    },
+    "skills/voyage/references/logbook.md": {
+      "origin": "skills/voyage/references/logbook.md",
+      "origin_sha256": "0122c6f3a5d798167ec755878fcfe6ea370c7a84a51df8dd63a8127a3a3f6265"
     }
   }
 }
