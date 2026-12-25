@@ -19,13 +19,13 @@ A Claude Code plugin for taking an idea from "I don't know what shape this is" t
 
     npx skills add robcsaszar/rutter
 
-Installs all three skills: the plugin manifest declares them, so they are discovered wherever they sit in the tree.
+Installs all four skills: the plugin manifest declares them, so they are discovered wherever they sit in the tree.
 
 ### Try it without installing
 
     claude --plugin-dir /path/to/this/repo
 
-## The three skills
+## The four skills
 
 | Skill | Use it when | It stops when |
 |---|---|---|
@@ -48,9 +48,79 @@ By default the map is a file at `plans/<slug>.md`. A tracker is used only when y
 
 When the frontier is empty, meridian shows you what closed and every internal choice it made, and waits for your accept. Then it confirms the seams with you, slices the work into tracer bullets, and names the first move. Each route item lists the file locations the map's findings established, with the commit they were read at, so a later session can tell which ones may have moved. Then hand it to transit or convoy.
 
+## A first voyage
+
+A voyage starts from orders, not a map. Give all five — goal, KPI, stop time, fence, lane cap — and it leaves without a question. Leave one out, for example "work overnight on the tests, 50 commits", and it asks for the stop time, the fence and the lane cap in one message before it starts.
+
+**A stabilising run, with a count as the KPI**
+
+```text
+/voyage Reduce duplication and add tests for untested logic.
+kpi=80 commits in one pull request (git rev-list --count --no-merges origin/main..HEAD)
+until=07:00
+fence=src and tests only; no dependency, schema, public API or UI copy change
+lanes=5
+```
+
+**A coverage target on one area**
+
+```text
+/voyage Raise test coverage of src/api.
+kpi=line coverage of src/api at 85% (the repo's coverage command, that folder)
+until=06:30
+fence=tests only; source changes only to fix a bug a new test proves, one commit each
+lanes=4 spend=40M
+```
+
+**A bug hunt, where the count must not be padded**
+
+```text
+/voyage Find and fix real bugs in the checkout and session code.
+kpi=25 fixes, each with a test that failed first
+until=08:00
+fence=src/checkout, src/session and tests; no shared package change, no migration
+lanes=3
+```
+
+**Features, with a merge grant**
+
+```text
+/voyage Build the two features in plans/next-features.md, each behind a flag that is off.
+kpi=2 pull requests merged to main
+until=07:00
+fence=may add routes, endpoints and additive migrations; no package publish, no billing code
+lanes=4 merge=yes
+```
+
+**A repository with no usable CI**
+
+```text
+/voyage Remove dead code and unused exports.
+kpi=zero findings left from the dead-code survey
+until=05:00
+fence=deletions only; no behaviour change, no dependency change
+lanes=3 gate=local
+```
+
+**A weekend run with a spend ceiling**
+
+```text
+/voyage Clear the accessibility findings on the account pages.
+kpi=every finding in the first survey fixed or listed as a decision
+until=Monday 08:00
+fence=src/pages/account and its components; no copy change, no new component library
+lanes=2 spend=60M
+```
+
+Three things make orders work:
+
+- **Give the KPI a command.** "80 commits" is checked; "a lot of cleanup" is not. For a KPI that is easy to pad, say what one unit is, as in the bug hunt.
+- **Write the fence as "may" and "may not".** What you leave out is not allowed where it is costly to undo — dependencies, schema, deploys, merges.
+- **Say `merge=yes` only when you mean it.** Read first what a merge to your default branch starts.
+
 ## Vocabulary
 
-Every ticket carries one type label, and tasks and route items also declare a mode. All three skills read the same definition, in [`references/vocabulary.md`](references/vocabulary.md):
+Every ticket carries one type label, and tasks and route items also declare a mode. meridian, transit and convoy read the same definition, in [`references/vocabulary.md`](references/vocabulary.md):
 
 | Label | Means | Resolved by |
 |---|---|---|
@@ -64,12 +134,12 @@ Every ticket carries one type label, and tasks and route items also declare a mo
 
 ## Agents
 
-The plugin ships the agents the three skills spawn, each with a pinned model, effort and tool list:
+The plugin ships the agents that meridian, transit and convoy spawn, each with a pinned model, effort and tool list:
 
 | Agent | Does | Spawned by |
 |---|---|---|
-| `rutter:scout` | Finds where something is; returns paths and lines, never an answer | all three |
-| `rutter:verifier` | Checks that a cited path and line still hold what a claim says they hold; quoted text is matched by a local script, described lines are read | all three |
+| `rutter:scout` | Finds where something is; returns paths and lines, never an answer | meridian, transit, convoy |
+| `rutter:verifier` | Checks that a cited path and line still hold what a claim says they hold; quoted text is matched by a local script, described lines are read | meridian, transit, convoy |
 | `rutter:builder` | Implements one briefed route item, test-first. The only agent that edits code | transit, convoy |
 | `rutter:reviewer` | Tries to break committed work | transit, convoy, voyage (risk lanes only) |
 | `rutter:refuter` | Tries to disprove one claim or recommendation before it is put to you | meridian |
